@@ -20,19 +20,24 @@ export const SaintsView: React.FC<SaintsViewProps> = ({ activeYear, onSelectDate
   const [query, setQuery] = useState('');
   const [selectedMonth, setSelectedMonth] = useState<string>('Zote');
   const [selectedRank, setSelectedRank] = useState<string>('Zote');
+  const [selectedCommon, setSelectedCommon] = useState<string>('Zote');
+
+  const commonsMap = lectionary.misa_za_kawaida_za_watakatifu || {};
+  const commonOptions = Object.entries(commonsMap);
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
     return lectionary.kalenda_ya_watakatifu.filter((saint) => {
       if (selectedMonth !== 'Zote' && !saint.tarehe.startsWith(selectedMonth)) return false;
       if (selectedRank !== 'Zote' && saint.daraja !== selectedRank) return false;
+      if (selectedCommon !== 'Zote' && saint.common_key !== selectedCommon) return false;
       if (q) {
         const hay = `${saint.jina} ${saint.tarehe} ${saint.wasifu} ${saint.daraja}`.toLowerCase();
         if (!hay.includes(q)) return false;
       }
       return true;
     });
-  }, [query, selectedMonth, selectedRank]);
+  }, [query, selectedMonth, selectedRank, selectedCommon]);
 
   const sorted = useMemo(() => {
     return [...filtered].sort((a, b) => {
@@ -54,13 +59,13 @@ export const SaintsView: React.FC<SaintsViewProps> = ({ activeYear, onSelectDate
           Kalenda ya Watakatifu
         </h1>
         <p className="mt-2 text-sm sm:text-base text-[#57534E] max-w-2xl leading-relaxed">
-          Mkusanyiko wa Sikukuu Kuu, Sikukuu, Kumbukumbu na Kumbukumbu za Hiari pamoja na wasifu
-          mfupi wa kihistoria kwa Kiswahili.
+          Mkusanyiko wa Sikukuu Kuu, Sikukuu, Kumbukumbu na Kumbukumbu za Hiari — kila mmoja
+          akiwa ameunganishwa na Misa ya Kawaida ya Watakatifu inayomfaa.
         </p>
       </div>
 
       {/* Filters toolbar */}
-      <div className="mt-6 flex flex-col lg:flex-row gap-4 lg:items-center lg:justify-between">
+      <div className="mt-6 flex flex-col xl:flex-row gap-4 xl:items-center xl:justify-between">
         <div className="relative flex-1 max-w-md">
           <Search className="w-4 h-4 text-[#78716C] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
           <input
@@ -99,6 +104,20 @@ export const SaintsView: React.FC<SaintsViewProps> = ({ activeYear, onSelectDate
               </option>
             ))}
           </select>
+
+          <select
+            aria-label="Chuja kwa kundi la Misa ya Kawaida"
+            value={selectedCommon}
+            onChange={(e) => setSelectedCommon(e.target.value)}
+            className="h-10 px-3 text-sm bg-white border border-[#E5E0D6] rounded-md text-[#1C1917] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1C1917] cursor-pointer"
+          >
+            <option value="Zote">Misa zote za Kawaida</option>
+            {commonOptions.map(([key, c]) => (
+              <option key={key} value={key}>
+                {c.jina.replace('Misa ya Kawaida ya ', '')}
+              </option>
+            ))}
+          </select>
         </div>
       </div>
 
@@ -117,6 +136,7 @@ export const SaintsView: React.FC<SaintsViewProps> = ({ activeYear, onSelectDate
           {sorted.map((saint) => {
             const cm = COLOR_META[saint.rangi as LiturgicalColorKey] || COLOR_META.nyeupe;
             const targetDate = resolveYearForSaint(saint.tarehe, activeYear);
+            const commonLabel = saint.common_key ? commonsMap[saint.common_key]?.jina : undefined;
             return (
               <article
                 key={`${saint.tarehe}-${saint.jina}`}
@@ -135,6 +155,11 @@ export const SaintsView: React.FC<SaintsViewProps> = ({ activeYear, onSelectDate
                     <span>{saint.daraja}</span>
                   </div>
                   <div className="mt-0.5 text-xs text-[#78716C]">Rangi: {saint.rangi}</div>
+                  {commonLabel && (
+                    <div className="mt-1 text-xs text-[#6B645B]">
+                      {commonLabel.replace('Misa ya Kawaida ya ', 'Kawaida: ')}
+                    </div>
+                  )}
                 </div>
 
                 <div className="md:col-span-7">

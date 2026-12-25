@@ -13,6 +13,7 @@ import {
   formatSwahiliFullDate,
   parseDateKey,
 } from '../lib/liturgy';
+import { formatVersesPlainText, getVerseEntry, useVerseBank } from '../lib/verses';
 import type { LiturgicalConfig, ResolvedLiturgicalDay } from '../types/lectionary';
 import { ReadingBlock } from './ReadingBlock';
 
@@ -36,11 +37,19 @@ export const DailyView: React.FC<DailyViewProps> = ({
   const [selectedVariantId, setSelectedVariantId] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
   const [showSettings, setShowSettings] = useState(false);
+  const [showVerses, setShowVerses] = useState(true);
+  const { bank: verseBank, loading: versesLoading } = useVerseBank();
 
   // Reset variant tab when date changes
   useEffect(() => {
     if (day.variants && day.variants.length > 0) {
+      const preferredId = day.saintOverridesWeekday
+        ? 'common'
+        : day.saintIsOptional
+          ? 'weekday'
+          : undefined;
       const defaultTab =
+        (preferredId ? day.variants.find((v) => v.id === preferredId) : undefined) ||
         day.variants.find((v) => v.id === 'mchana' || v.id === 'siku' || v.id === 'karamu') ||
         day.variants[0];
       setSelectedVariantId(defaultTab.id);
@@ -48,7 +57,7 @@ export const DailyView: React.FC<DailyViewProps> = ({
       setSelectedVariantId(null);
     }
     setCopied(false);
-  }, [day.dateKey, day.variants]);
+  }, [day.dateKey, day.variants, day.saintOverridesWeekday, day.saintIsOptional]);
 
   const activeVariant = day.variants?.find((v) => v.id === selectedVariantId);
   const activeReading = activeVariant ? activeVariant.reading : day.reading;
@@ -56,18 +65,31 @@ export const DailyView: React.FC<DailyViewProps> = ({
 
   const handleCopyCitations = async () => {
     if (!activeReading) return;
+    const formatSection = (label: string, ref?: string | null) => {
+      if (!ref) return '';
+      const entry = showVerses ? getVerseEntry(verseBank, ref) : null;
+      const text = formatVersesPlainText(entry);
+      return text ? `${label}: ${ref}\n${text}\n` : `${label}: ${ref}`;
+    };
+
+    const gospelRef =
+      activeReading.INJILI_MISA_YA_MATESO ||
+      activeReading.INJILI ||
+      (activeReading[`INJILI_mwaka_${day.sundayCycle}` as keyof typeof activeReading] as string | undefined);
+
     const lines = [
       `${day.title}`,
       `${formatSwahiliFullDate(day.date)} · ${day.seasonLabel} · ${day.activeCycleLabel}`,
       '',
-      activeReading.INJILI_MSAFARA ? `Injili ya Msafara: ${activeReading.INJILI_MSAFARA}` : '',
-      `Somo la Kwanza: ${activeReading.SOMO_LA_KWANZA}`,
-      `Wimbo wa Katikati: ${activeReading.WIMBO_WA_KATIKATI}`,
-      activeReading.SOMO_LA_PILI ? `Somo la Pili: ${activeReading.SOMO_LA_PILI}` : '',
-      activeReading.SHANGILIO ? `Shangilio: ${activeReading.SHANGILIO}` : '',
-      activeReading.INJILI_MISA_YA_MATESO
-        ? `Injili ya Mateso: ${activeReading.INJILI_MISA_YA_MATESO}`
-        : `Injili: ${activeReading.INJILI || activeReading[`INJILI_mwaka_${day.sundayCycle}` as keyof typeof activeReading] || ''}`,
+      activeReading.INJILI_MSAFARA ? formatSection('Injili ya Msafara', activeReading.INJILI_MSAFARA) : '',
+      formatSection('Somo la Kwanza', activeReading.SOMO_LA_KWANZA),
+      formatSection('Wimbo wa Katikati', activeReading.WIMBO_WA_KATIKATI),
+      activeReading.SOMO_LA_PILI ? formatSection('Somo la Pili', activeReading.SOMO_LA_PILI) : '',
+      activeReading.SHANGILIO ? formatSection('Shangilio', activeReading.SHANGILIO) : '',
+      formatSection(
+        activeReading.INJILI_MISA_YA_MATESO ? 'Injili ya Mateso' : 'Injili',
+        gospelRef
+      ),
     ].filter((line, idx, arr) => line !== '' || arr[idx - 1] !== '');
 
     try {
@@ -242,21 +264,44 @@ export const DailyView: React.FC<DailyViewProps> = ({
       <div className="mt-8 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
         {/* Main Column: Readings */}
         <div className="lg:col-span-8">
-          <div className="flex items-center justify-between mb-4">
+          <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
             <h2 className="font-serif text-2xl font-semibold text-[#1C1917]">
               {activeVariant ? `Masomo — ${activeVariant.label}` : 'Masomo ya Misa'}
             </h2>
 
-            {activeReading && (
-              <button
-                type="button"
-                onClick={handleCopyCitations}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-[#44403C] hover:text-[#1C1917] border border-[#E5E0D6] bg-white rounded-md hover:bg-[#F3F0EA] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
-              >
-                {copied ? <Check className="w-3.5 h-3.5 text-[#1F5C3B]" /> : <Copy className="w-3.5 h-3.5" />}
-                {copied ? 'Imenakiliwa' : 'Nakili Nukuu'}
-              </button>
-            )}
+            <div className="flex items-center gap-2">
+              <div className="inline-flex items-center gap-0.5 p-0.5 bg-[#F3F0EA] border border-[#E5E0D6] rounded-md">
+                <button
+                  type="button"
+                  onClick={() => setShowVerses(true)}
+                  className={`px-2.5 py-1 text-xs font-medium rounded transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                    showVerses ? 'bg-white text-[#1C1917] shadow-xs' : 'text-[#6B645B] hover:text-[#1C1917]'
+                  }`}
+                >
+                  Mistari
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setShowVerses(false)}
+                  className={`px-2.5 py-1 text-xs font-medium rounded transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                    !showVerses ? 'bg-white text-[#1C1917] shadow-xs' : 'text-[#6B645B] hover:text-[#1C1917]'
+                  }`}
+                >
+                  Nukuu Pekee
+                </button>
+              </div>
+
+              {activeReading && (
+                <button
+                  type="button"
+                  onClick={handleCopyCitations}
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-[#44403C] hover:text-[#1C1917] border border-[#E5E0D6] bg-white rounded-md hover:bg-[#F3F0EA] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                >
+                  {copied ? <Check className="w-3.5 h-3.5 text-[#1F5C3B]" /> : <Copy className="w-3.5 h-3.5" />}
+                  {copied ? 'Imenakiliwa' : showVerses ? 'Nakili na Mistari' : 'Nakili Nukuu'}
+                </button>
+              )}
+            </div>
           </div>
 
           {activeReading ? (
@@ -264,6 +309,9 @@ export const DailyView: React.FC<DailyViewProps> = ({
               reading={activeReading}
               sundayCycle={day.sundayCycle}
               vigilOTReadings={day.vigilOTReadings}
+              verseBank={verseBank}
+              versesLoading={versesLoading}
+              showVerses={showVerses}
             />
           ) : (
             <div className="bg-white border border-[#E5E0D6] rounded-lg p-8 text-[#6B645B]">
@@ -307,19 +355,20 @@ export const DailyView: React.FC<DailyViewProps> = ({
                 </h3>
                 <div className="mt-1.5 text-xs text-[#6B645B]">
                   {day.saint.daraja} · Rangi: {day.saint.rangi}
+                  {day.commonReading ? ` · ${day.commonReading.jina}` : ''}
                 </div>
                 <p className="mt-4 text-sm text-[#292524] leading-[1.7]">{day.saint.wasifu}</p>
                 {day.saintIsOptional && (
                   <p className="mt-3 pt-3 border-t border-[#E5E0D6] text-xs text-[#6B645B] leading-relaxed">
-                    Kumbukumbu ya Hiari haibadilishi masomo ya Misa; inaweza kutajwa katika sala au
-                    mahubiri.
+                    Kumbukumbu ya Hiari: masomo ya siku ya wiki yanabaki chaguo-msingi, na unaweza
+                    kuchagua tabo ya &ldquo;Hiari ya Mtakatifu&rdquo; kwa masomo ya kawaida.
                   </p>
                 )}
               </>
             ) : (
               <p className="mt-2 text-sm text-[#6B645B] leading-relaxed">
                 Hakuna mtakatifu maalum aliyeorodheshwa kwa {day.swahiliDate} katika orodha hii ya
-                takriban watakatifu 85 wa Kalenda Kuu ya Kirumi.
+                watakatifu 100 wa Kalenda Kuu ya Kirumi.
               </p>
             )}
           </div>

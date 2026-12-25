@@ -1,7 +1,9 @@
 import React, { useMemo, useState } from 'react';
-import { Search } from 'lucide-react';
+import { ChevronDown, ChevronUp, Search } from 'lucide-react';
 import { getAllIndexedReadings, SEASON_LABELS } from '../lib/liturgy';
+import { getVerseEntry, useVerseBank } from '../lib/verses';
 import type { SeasonKey } from '../types/lectionary';
+import { VerseTextDisplay } from './ReadingBlock';
 
 const SEASONS: { key: SeasonKey | 'all'; label: string }[] = [
   { key: 'all', label: 'Misimu Yote' },
@@ -18,7 +20,9 @@ export const ExplorerView: React.FC = () => {
   const [cycleFilter, setCycleFilter] = useState<string>('all');
   const [query, setQuery] = useState('');
   const [limit, setLimit] = useState(40);
+  const [expandedId, setExpandedId] = useState<string | null>(null);
 
+  const { bank: verseBank, loading: versesLoading } = useVerseBank();
   const allItems = useMemo(() => getAllIndexedReadings(), []);
 
   const filtered = useMemo(() => {
@@ -37,14 +41,14 @@ export const ExplorerView: React.FC = () => {
     <div className="max-w-[1280px] mx-auto px-5 sm:px-8 py-8 sm:py-10">
       <div className="pb-6 border-b border-[#E5E0D6]">
         <div className="text-xs font-medium text-[#6B645B] tabular-nums">
-          Rekodi {allItems.length} za masomo · Utafutaji wa maandiko yote
+          Rekodi {allItems.length} za masomo · Bofya &ldquo;Soma mistari&rdquo; kufungua maandiko
         </div>
         <h1 className="mt-1 font-serif text-3xl sm:text-4xl font-semibold text-[#1C1917]">
           Maktaba ya Leksionari
         </h1>
         <p className="mt-2 text-sm sm:text-base text-[#57534E] max-w-2xl leading-relaxed">
           Tafuta nukuu yoyote ya Biblia (k.m. &ldquo;Yohana 3:16&rdquo;, &ldquo;Isaya 53&rdquo;,
-          &ldquo;Zaburi 23&rdquo;) au vinjari masomo yote kwa msimu na mzunguko wa mwaka.
+          &ldquo;Zaburi 23&rdquo;) au vinjari masomo yote na mistari yake kamili (SUV).
         </p>
       </div>
 
@@ -107,7 +111,7 @@ export const ExplorerView: React.FC = () => {
         Inaonyesha matokeo {visible.length} kati ya {filtered.length}
       </div>
 
-      {/* Results table */}
+      {/* Results list */}
       {visible.length === 0 ? (
         <div className="mt-4 bg-white border border-[#E5E0D6] rounded-lg p-10 text-center text-[#6B645B]">
           Hakuna masomo yaliyopatikana kwa utafutaji huo.
@@ -116,23 +120,48 @@ export const ExplorerView: React.FC = () => {
         <div className="mt-4 bg-white border border-[#E5E0D6] rounded-lg divide-y divide-[#E5E0D6]">
           {visible.map((item) => {
             const r = item.reading;
+            const isExpanded = expandedId === item.id;
+            const primaryGospel =
+              r.INJILI || r.INJILI_MISA_YA_MATESO || r.INJILI_mwaka_A || '';
             const gospelText =
               r.INJILI ||
               r.INJILI_MISA_YA_MATESO ||
-              (r.INJILI_mwaka_A ? `A: ${r.INJILI_mwaka_A} / B: ${r.INJILI_mwaka_B} / C: ${r.INJILI_mwaka_C}` : '');
+              (r.INJILI_mwaka_A
+                ? `A: ${r.INJILI_mwaka_A} / B: ${r.INJILI_mwaka_B} / C: ${r.INJILI_mwaka_C}`
+                : '');
 
             return (
               <div key={item.id} className="p-5 hover:bg-[#FCFBF8] transition-colors">
-                <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs text-[#6B645B]">
-                  <span className="font-medium text-[#1C1917]">{SEASON_LABELS[item.season]}</span>
-                  <span aria-hidden="true">·</span>
-                  <span className="capitalize">{item.entryLabel}</span>
-                  {item.cycle && (
-                    <>
-                      <span aria-hidden="true">·</span>
-                      <span className="font-mono">Mwaka/Mzunguko {item.cycle}</span>
-                    </>
-                  )}
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs text-[#6B645B]">
+                    <span className="font-medium text-[#1C1917]">
+                      {SEASON_LABELS[item.season]}
+                    </span>
+                    <span aria-hidden="true">·</span>
+                    <span className="capitalize">{item.entryLabel}</span>
+                    {item.cycle && (
+                      <>
+                        <span aria-hidden="true">·</span>
+                        <span className="font-mono">Mwaka/Mzunguko {item.cycle}</span>
+                      </>
+                    )}
+                  </div>
+
+                  <button
+                    type="button"
+                    onClick={() => setExpandedId(isExpanded ? null : item.id)}
+                    className="inline-flex items-center gap-1 text-xs font-medium text-[#1C1917] hover:text-[#6B645B] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                  >
+                    {isExpanded ? (
+                      <>
+                        Ficha mistari <ChevronUp className="w-3.5 h-3.5" />
+                      </>
+                    ) : (
+                      <>
+                        Soma mistari <ChevronDown className="w-3.5 h-3.5" />
+                      </>
+                    )}
+                  </button>
                 </div>
 
                 <div className="mt-3 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3 text-sm">
@@ -167,10 +196,73 @@ export const ExplorerView: React.FC = () => {
                       Injili
                     </div>
                     <div className="font-serif text-[17px] font-medium text-[#1C1917] mt-0.5">
-                      {r.INJILI_MSAFARA ? `Msafara: ${r.INJILI_MSAFARA} · Mateso: ${gospelText}` : gospelText}
+                      {r.INJILI_MSAFARA
+                        ? `Msafara: ${r.INJILI_MSAFARA} · Mateso: ${gospelText}`
+                        : gospelText}
                     </div>
                   </div>
                 </div>
+
+                {isExpanded && (
+                  <div className="mt-5 pt-4 border-t border-[#EFECE5] space-y-5">
+                    <div>
+                      <div className="text-[10px] uppercase tracking-[0.12em] text-[#78716C]">
+                        Somo la Kwanza — {r.SOMO_LA_KWANZA}
+                      </div>
+                      <VerseTextDisplay
+                        entry={getVerseEntry(verseBank, r.SOMO_LA_KWANZA)}
+                        loading={versesLoading}
+                        compact
+                      />
+                    </div>
+                    <div>
+                      <div className="text-[10px] uppercase tracking-[0.12em] text-[#78716C]">
+                        Wimbo wa Katikati — {r.WIMBO_WA_KATIKATI}
+                      </div>
+                      <VerseTextDisplay
+                        entry={getVerseEntry(verseBank, r.WIMBO_WA_KATIKATI)}
+                        loading={versesLoading}
+                        compact
+                      />
+                    </div>
+                    {r.SOMO_LA_PILI && (
+                      <div>
+                        <div className="text-[10px] uppercase tracking-[0.12em] text-[#78716C]">
+                          Somo la Pili — {r.SOMO_LA_PILI}
+                        </div>
+                        <VerseTextDisplay
+                          entry={getVerseEntry(verseBank, r.SOMO_LA_PILI)}
+                          loading={versesLoading}
+                          compact
+                        />
+                      </div>
+                    )}
+                    {r.INJILI_MSAFARA && (
+                      <div>
+                        <div className="text-[10px] uppercase tracking-[0.12em] text-[#78716C]">
+                          Injili ya Msafara — {r.INJILI_MSAFARA}
+                        </div>
+                        <VerseTextDisplay
+                          entry={getVerseEntry(verseBank, r.INJILI_MSAFARA)}
+                          loading={versesLoading}
+                          compact
+                        />
+                      </div>
+                    )}
+                    {primaryGospel && (
+                      <div>
+                        <div className="text-[10px] uppercase tracking-[0.12em] text-[#78716C]">
+                          Injili — {primaryGospel}
+                        </div>
+                        <VerseTextDisplay
+                          entry={getVerseEntry(verseBank, primaryGospel)}
+                          loading={versesLoading}
+                          compact
+                        />
+                      </div>
+                    )}
+                  </div>
+                )}
               </div>
             );
           })}

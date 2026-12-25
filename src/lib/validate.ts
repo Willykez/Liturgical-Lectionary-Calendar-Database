@@ -211,20 +211,46 @@ export function runDataValidation(): ValidationReport {
       : 'Hakuna mgongano wa tarehe kati ya watakatifu na sikukuu_maalum'
   );
 
-  // 5. Year cycles rotation
+  // 5. Year cycles rotation & weekday parity
   const dom = lectionary.mizunguko_ya_miaka.mzunguko_wa_dominika;
+  const wiki = lectionary.mizunguko_ya_miaka.mzunguko_wa_wiki;
   const years = Object.keys(dom).sort((a, b) => Number(a) - Number(b));
   const cycleOrder = ['A', 'B', 'C'];
   const startIdx = cycleOrder.indexOf(dom[years[0]]);
   const rotationOk =
     startIdx !== -1 &&
     years.every((y, idx) => dom[y] === cycleOrder[(startIdx + idx) % 3]);
+  const parityOk = years.every((y) => wiki[y] === (Number(y) % 2 === 1 ? 'I' : 'II'));
   report(
-    rotationOk ? 'PASS' : 'FAIL',
+    rotationOk && parityOk ? 'PASS' : 'FAIL',
     'year-cycles',
-    rotationOk
-      ? `Mzunguko wa Dominika (${years[0]}–${years[years.length - 1]}) unazunguka A→B→C kwa usahihi`
-      : 'Mzunguko wa Dominika una hitilafu ya mfuatano'
+    rotationOk && parityOk
+      ? `Mizunguko ya Dominika na Wiki (${years[0]}–${years[years.length - 1]}) iko sahihi (A→B→C na I/II)`
+      : 'Mzunguko wa miaka una hitilafu ya mfuatano'
+  );
+
+  // 6. Common of Saints integrity & saint foreign keys
+  const commons = lectionary.misa_za_kawaida_za_watakatifu || {};
+  const commonKeys = Object.keys(commons);
+  const badCommons = commonKeys.filter((k) => {
+    const c = commons[k];
+    return !c?.SOMO_LA_KWANZA || !c?.WIMBO_WA_KATIKATI || !c?.SHANGILIO || !c?.INJILI;
+  });
+  report(
+    commonKeys.length > 0 && badCommons.length === 0 ? 'PASS' : 'FAIL',
+    'common-of-saints',
+    commonKeys.length > 0 && badCommons.length === 0
+      ? `Misa za Kawaida ${commonKeys.length} zote zimekamilika na nyuga zote za lazima`
+      : `Tatizo kwenye misa_za_kawaida_za_watakatifu: ${badCommons.join(', ')}`
+  );
+
+  const orphanSaints = santoral.filter((s) => !s.common_key || !commons[s.common_key]);
+  report(
+    orphanSaints.length === 0 ? 'PASS' : 'FAIL',
+    'common-of-saints',
+    orphanSaints.length === 0
+      ? `Watakatifu wote ${santoral.length} wameunganishwa na common_key sahihi`
+      : `Watakatifu ${orphanSaints.length} hawana common_key sahihi`
   );
 
   return {

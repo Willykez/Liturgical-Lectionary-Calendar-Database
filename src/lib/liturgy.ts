@@ -13,6 +13,7 @@ import type {
   SaintEntry,
   SeasonKey,
   SundayCycle,
+  TransferredSolemnity,
   WeekdayCycle,
 } from '../types/lectionary';
 
@@ -258,17 +259,106 @@ export function holyFamilyDate(year: number): Date {
   return d;
 }
 
+function computeTransferredSolemnities(
+  year: number,
+  easter: Date,
+  palmSunday: Date,
+  advent1: Date
+): TransferredSolemnity[] {
+  const transferred: TransferredSolemnity[] = [];
+  const easterOctaveEnd = addDays(easter, 7);
+
+  // 1. St. Joseph, Husband of Mary (nominal Mar 19)
+  const mar19 = makeDate(year, 2, 19);
+  if (diffDays(mar19, palmSunday) >= 0) {
+    // Falls in Holy Week -> Saturday before Palm Sunday (GNLYC §60 / CDWDS)
+    const actual = addDays(palmSunday, -1);
+    transferred.push({
+      key: 'yosefu_bwana_arusi_wa_bikira_maria',
+      title: FIXED_FEAST_TITLES.yosefu_bwana_arusi_wa_bikira_maria.title,
+      nominalDate: mar19,
+      actualDate: actual,
+      reason: 'Imehamishwa kutoka Machi 19 kwa kuwa iliangukia Juma Kuu Takatifu',
+      color: 'nyeupe',
+      ngazi: 4,
+    });
+  } else if (mar19.getDay() === 0) {
+    // Falls on a Sunday of Lent -> Monday Mar 20
+    const actual = makeDate(year, 2, 20);
+    transferred.push({
+      key: 'yosefu_bwana_arusi_wa_bikira_maria',
+      title: FIXED_FEAST_TITLES.yosefu_bwana_arusi_wa_bikira_maria.title,
+      nominalDate: mar19,
+      actualDate: actual,
+      reason: 'Imehamishwa kutoka Machi 19 kwa kuwa iliangukia Jumapili ya Kwaresima',
+      color: 'nyeupe',
+      ngazi: 4,
+    });
+  }
+
+  // 2. Annunciation of the Lord (nominal Mar 25)
+  const mar25 = makeDate(year, 2, 25);
+  if (diffDays(mar25, palmSunday) >= 0 && diffDays(mar25, easterOctaveEnd) <= 0) {
+    // Falls in Holy Week or Easter Octave -> Monday after 2nd Sunday of Easter (easter + 8)
+    const actual = addDays(easter, 8);
+    transferred.push({
+      key: 'tangazo_la_bwana',
+      title: FIXED_FEAST_TITLES.tangazo_la_bwana.title,
+      nominalDate: mar25,
+      actualDate: actual,
+      reason:
+        diffDays(mar25, easter) < 0
+          ? 'Imehamishwa kutoka Machi 25 kwa kuwa iliangukia Juma Kuu Takatifu'
+          : 'Imehamishwa kutoka Machi 25 kwa kuwa iliangukia Oktava ya Pasaka',
+      color: 'nyeupe',
+      ngazi: 2,
+    });
+  } else if (mar25.getDay() === 0) {
+    // Falls on a Sunday of Lent -> Monday Mar 26
+    const actual = makeDate(year, 2, 26);
+    transferred.push({
+      key: 'tangazo_la_bwana',
+      title: FIXED_FEAST_TITLES.tangazo_la_bwana.title,
+      nominalDate: mar25,
+      actualDate: actual,
+      reason: 'Imehamishwa kutoka Machi 25 kwa kuwa iliangukia Jumapili ya Kwaresima',
+      color: 'nyeupe',
+      ngazi: 2,
+    });
+  }
+
+  // 3. Immaculate Conception (nominal Dec 8)
+  const dec8 = makeDate(year, 11, 8);
+  if (dec8.getDay() === 0 && diffDays(dec8, advent1) >= 0) {
+    // Falls on a Sunday of Advent -> Monday Dec 9
+    const actual = makeDate(year, 11, 9);
+    transferred.push({
+      key: 'mimba_takatifu_ya_bikira_maria',
+      title: FIXED_FEAST_TITLES.mimba_takatifu_ya_bikira_maria.title,
+      nominalDate: dec8,
+      actualDate: actual,
+      reason: 'Imehamishiwa Desemba 9 kwa kuwa Desemba 8 iliangukia Jumapili ya Majilio',
+      color: 'nyeupe',
+      ngazi: 4,
+    });
+  }
+
+  return transferred;
+}
+
 export function computeAnchors(
   year: number,
   config: LiturgicalConfig = { keepThursdaySolemnities: false, fixedEpiphanyJan6: false }
 ): LiturgicalAnchors {
   const easter = easterSunday(year);
   const advent1 = firstAdventSunday(year);
+  const palmSunday = addDays(easter, -7);
+  const pentecost = addDays(easter, 49);
+  const sacredHeart = addDays(easter, 68);
   const ep = epiphanyDate(year, config.fixedEpiphanyJan6);
   const baptism = baptismOfLordDate(year, config.fixedEpiphanyJan6);
 
-  // Rare Second Sunday after Christmas when Epiphany is fixed Jan 6 and falls Tue-Fri?
-  // Per README: when fixed Jan 6 falls on Mon-Thu (actually Jan 1 is Wed-Sat -> Sunday falls Jan 2-5)
+  // Rare Second Sunday after Christmas when Epiphany is fixed Jan 6
   let secondSundayAfterChristmas: Date | null = null;
   if (config.fixedEpiphanyJan6) {
     for (let day = 2; day <= 5; day++) {
@@ -285,20 +375,23 @@ export function computeAnchors(
     epiphany: ep,
     baptismOfLord: baptism,
     ashWednesday: addDays(easter, -46),
-    palmSunday: addDays(easter, -7),
+    palmSunday,
     holyThursday: addDays(easter, -3),
     goodFriday: addDays(easter, -2),
     easterVigil: addDays(easter, -1),
     easterSunday: easter,
     ascension: addDays(easter, config.keepThursdaySolemnities ? 39 : 42),
-    pentecost: addDays(easter, 49),
+    pentecost,
+    maryMotherOfChurch: addDays(pentecost, 1),
     trinitySunday: addDays(easter, 56),
     corpusChristi: addDays(easter, config.keepThursdaySolemnities ? 60 : 63),
-    sacredHeart: addDays(easter, 68),
+    sacredHeart,
+    immaculateHeart: addDays(sacredHeart, 1),
     firstSundayAdvent: advent1,
     christTheKing: addDays(advent1, -7),
     holyFamily: holyFamilyDate(year),
     secondSundayAfterChristmas,
+    transferredFeasts: computeTransferredSolemnities(year, easter, palmSunday, advent1),
   };
 }
 
@@ -370,7 +463,9 @@ export function findPreface(
     if (
       fixedFeastKey === 'kupalizwa_bikira_maria_mbinguni' ||
       fixedFeastKey === 'mimba_takatifu_ya_bikira_maria' ||
-      fixedFeastKey === 'tangazo_la_bwana'
+      fixedFeastKey === 'tangazo_la_bwana' ||
+      fixedFeastKey === 'mama_wa_kanisa' ||
+      fixedFeastKey === 'moyo_safi_wa_bikira_maria'
     ) {
       return list.find((p) => p.kipindi === 'sikukuu_maalum' && p.kipande.includes('Bikira Maria')) || null;
     }
@@ -479,8 +574,20 @@ export function resolveLiturgicalDay(
   const domKey = `dominika_mwaka_${sundayCycle}`;
   const mwakaKey = `mwaka_${sundayCycle}`;
   const saint = getSaintForDate(date);
-  const fixedEntry = fixedFeastsByDate.get(swahiliDate) || null;
+  const transferredOut = anchors.transferredFeasts.find((tf) => isSameDay(tf.nominalDate, date)) || null;
+  const transferredIn = anchors.transferredFeasts.find((tf) => isSameDay(tf.actualDate, date)) || null;
+  const rawFixedEntry = fixedFeastsByDate.get(swahiliDate) || null;
+  // Suppress nominal fixed feast on its collided date when moved under GNLYC §§59–60
+  const fixedEntry =
+    transferredIn && lectionary.sikukuu_maalum[transferredIn.key]
+      ? { key: transferredIn.key, node: lectionary.sikukuu_maalum[transferredIn.key] }
+      : rawFixedEntry && transferredOut && rawFixedEntry.key === transferredOut.key
+        ? null
+        : rawFixedEntry;
   const notes: string[] = [];
+  if (transferredOut) {
+    notes.push(`${transferredOut.title}: ${transferredOut.reason}.`);
+  }
 
   // Base defaults that each branch populates
   let season: SeasonKey = 'muda_wa_kawaida';
@@ -826,7 +933,7 @@ export function resolveLiturgicalDay(
   else if (isSameDay(date, anchors.trinitySunday)) {
     season = 'pasaka';
     color = 'nyeupe';
-    rankNgazi = 5;
+    rankNgazi = 2;
     periodKey = 'utatu_mtakatifu';
     entryKey = mwakaKey;
     activeCycleLabel = `Mwaka ${sundayCycle}`;
@@ -836,7 +943,7 @@ export function resolveLiturgicalDay(
   } else if (isSameDay(date, anchors.corpusChristi)) {
     season = 'pasaka';
     color = 'nyeupe';
-    rankNgazi = 5;
+    rankNgazi = 2;
     periodKey = 'fungu_takatifu_la_mwili_na_damu_ya_kristo';
     entryKey = mwakaKey;
     activeCycleLabel = `Mwaka ${sundayCycle}`;
@@ -848,7 +955,7 @@ export function resolveLiturgicalDay(
   } else if (isSameDay(date, anchors.sacredHeart)) {
     season = 'pasaka';
     color = 'nyeupe';
-    rankNgazi = 5;
+    rankNgazi = 2;
     periodKey = 'moyo_mtakatifu_wa_yesu';
     entryKey = mwakaKey;
     activeCycleLabel = `Mwaka ${sundayCycle}`;
@@ -905,15 +1012,22 @@ export function resolveLiturgicalDay(
   // Check fixed solemnities/feasts in sikukuu_maalum
   if (fixedEntry && rankNgazi > 2) {
     const meta = FIXED_FEAST_TITLES[fixedEntry.key];
-    // Lent weekdays (ngazi 3) yield to Solemnities (e.g. Yosefu Mar 19, Tangazo Mar 25)
+    // Lent weekdays (ngazi 3) yield to Solemnities (Yosefu Mar 19, Tangazo Mar 25)
     // Ordinary Time weekdays (ngazi 8) yield to all fixed feasts
-    // Ordinary Time Sundays (ngazi 5) yield to Solemnities of the Lord (ngazi 2) and Feast of Lateran / All Souls (check ngazi)
+    // Ordinary Time Sundays (ngazi 5) yield to Solemnities (ngazi 2 or 4) and Feasts of the Lord (ngazi 2)
     const fixedNgazi = meta?.ngazi ?? 4;
-    if (fixedNgazi < rankNgazi || (fixedEntry.key === 'yosefu_bwana_arusi_wa_bikira_maria' && rankNgazi === 3) || (fixedEntry.key === 'tangazo_la_bwana' && rankNgazi === 3)) {
+    if (
+      fixedNgazi < rankNgazi ||
+      (fixedEntry.key === 'yosefu_bwana_arusi_wa_bikira_maria' && rankNgazi === 3) ||
+      (fixedEntry.key === 'tangazo_la_bwana' && rankNgazi === 3)
+    ) {
       fixedFeastKey = fixedEntry.key;
       const seasonalSubtitle = title;
       title = meta?.title || fixedEntry.key.replace(/_/g, ' ');
-      subtitle = `Sikukuu ya Tarehe ya Kudumu · Badala ya: ${seasonalSubtitle}`;
+      const isTransferredHere = Boolean(transferredIn && transferredIn.key === fixedEntry.key);
+      subtitle = isTransferredHere
+        ? `${transferredIn!.reason} · Badala ya: ${seasonalSubtitle}`
+        : `Sikukuu ya Tarehe ya Kudumu · Badala ya: ${seasonalSubtitle}`;
       color = meta?.color || 'nyeupe';
       rankNgazi = fixedNgazi;
       periodKey = fixedEntry.key;
@@ -932,11 +1046,70 @@ export function resolveLiturgicalDay(
         activeCycleLabel = `Mwaka ${sundayCycle}`;
         notes.push('Injili na Shangilio vya Kugeuka Sura hutofautiana kulingana na Mwaka A, B au C.');
       }
+      if (isTransferredHere) {
+        notes.push(
+          `Kwa mujibu wa kanuni za Kalenda Kuu ya Kirumi (GNLYC §§59–60), sikukuu hii imehamishwa hadi ${formatSwahiliFullDate(date)}.`
+        );
+      }
+    }
+  }
+
+  // Check Universal Movable Marian Memorials (take precedence over weekday & colliding memorials)
+  let marianMemorialKey: string | undefined;
+  const isMotherOfChurch = isSameDay(date, anchors.maryMotherOfChurch);
+  const isImmaculateHeart = isSameDay(date, anchors.immaculateHeart);
+  if (!fixedFeastKey && (isMotherOfChurch || isImmaculateHeart) && rankNgazi >= 7) {
+    const key = isMotherOfChurch ? 'mama_wa_kanisa' : 'moyo_safi_wa_bikira_maria';
+    const memorialLeaf = lectionary.pasaka[key] as ReadingLeaf | undefined;
+    if (memorialLeaf) {
+      marianMemorialKey = key;
+      fixedFeastKey = key;
+      const weekdayRef = title;
+      const weekdayReading = reading;
+      title = isMotherOfChurch
+        ? 'Bikira Maria, Mama wa Kanisa'
+        : 'Moyo Safi wa Bikira Maria';
+      subtitle = isMotherOfChurch
+        ? `Kumbukumbu ya Lazima (Jumatatu baada ya Pentekoste) · Badala ya ${weekdayRef}`
+        : `Kumbukumbu ya Lazima (Jumamosi baada ya Moyo Mtakatifu) · Badala ya ${weekdayRef}`;
+      color = 'nyeupe';
+      rankNgazi = 7;
+      periodKey = key;
+      entryKey = key;
+
+      if (weekdayReading) {
+        variants = [
+          {
+            id: 'memorial',
+            label: 'Misa ya Kumbukumbu',
+            subtitle: title,
+            reading: memorialLeaf,
+          },
+          {
+            id: 'weekday',
+            label: 'Masomo ya Siku',
+            subtitle: weekdayRef,
+            reading: weekdayReading,
+          },
+        ];
+      }
+      reading = memorialLeaf;
+      if (memorialLeaf.maelezo) notes.push(memorialLeaf.maelezo);
+      if (saint) {
+        notes.push(
+          `Kwa mujibu wa kanuni za Kalenda Kuu ya Kirumi, kumbukumbu hii ya ulimwengu inatangulia ${saint.jina} (${saint.daraja}).`
+        );
+      }
     }
   }
 
   // Check saint calendar (kalenda_ya_watakatifu)
-  if (saint) {
+  let commonReading =
+    !marianMemorialKey && saint?.common_key && lectionary.misa_za_kawaida_za_watakatifu
+      ? lectionary.misa_za_kawaida_za_watakatifu[saint.common_key] || null
+      : null;
+
+  if (saint && !marianMemorialKey) {
     const saintNgazi = getSaintRankNgazi(saint.daraja);
     saintIsOptional = saint.daraja === 'Kumbukumbu ya Hiari';
 
@@ -944,17 +1117,82 @@ export function resolveLiturgicalDay(
     if (!fixedFeastKey && saintNgazi < rankNgazi && rankNgazi >= 5) {
       saintOverridesWeekday = true;
       const weekdayRef = title;
+      const weekdayReading = reading;
       title = saint.jina;
       subtitle = `${saint.daraja} · Badala ya ${weekdayRef}`;
       color = (saint.rangi as LiturgicalColorKey) || color;
       rankNgazi = saintNgazi;
-      notes.push(
-        'Katika toleo hili la data, Kumbukumbu za watakatifu hazina masomo yake maalum (Common of Saints); hivyo masomo ya siku ya wiki yanaonyeshwa.'
-      );
+
+      if (commonReading && weekdayReading) {
+        variants = [
+          {
+            id: 'common',
+            label: 'Misa ya Kawaida',
+            subtitle: commonReading.jina,
+            reading: {
+              SOMO_LA_KWANZA: commonReading.SOMO_LA_KWANZA,
+              WIMBO_WA_KATIKATI: commonReading.WIMBO_WA_KATIKATI,
+              SOMO_LA_PILI: commonReading.SOMO_LA_PILI,
+              SHANGILIO: commonReading.SHANGILIO,
+              INJILI: commonReading.INJILI,
+            },
+          },
+          {
+            id: 'weekday',
+            label: 'Masomo ya Siku',
+            subtitle: weekdayRef,
+            reading: weekdayReading,
+          },
+        ];
+        if (commonReading.machaguo_mengine) {
+          commonReading.machaguo_mengine.forEach((alt, idx) => {
+            variants!.push({
+              id: `common_alt_${idx}`,
+              label: `Chaguo ${idx + 2}`,
+              subtitle: alt.lebo,
+              reading: {
+                SOMO_LA_KWANZA: alt.SOMO_LA_KWANZA,
+                WIMBO_WA_KATIKATI: alt.WIMBO_WA_KATIKATI,
+                SOMO_LA_PILI: alt.SOMO_LA_PILI,
+                SHANGILIO: alt.SHANGILIO,
+                INJILI: alt.INJILI,
+              },
+            });
+          });
+        }
+        reading = variants[0].reading;
+        notes.push(
+          `Masomo yamechukuliwa kutoka ${commonReading.jina}. Unaweza pia kuchagua Masomo ya Siku ya Wiki.`
+        );
+      }
     } else if (saintIsOptional && rankNgazi === 8) {
+      if (commonReading && reading && !variants) {
+        variants = [
+          {
+            id: 'weekday',
+            label: 'Masomo ya Siku',
+            subtitle: title,
+            reading,
+          },
+          {
+            id: 'common',
+            label: 'Hiari ya Mtakatifu',
+            subtitle: commonReading.jina,
+            reading: {
+              SOMO_LA_KWANZA: commonReading.SOMO_LA_KWANZA,
+              WIMBO_WA_KATIKATI: commonReading.WIMBO_WA_KATIKATI,
+              SOMO_LA_PILI: commonReading.SOMO_LA_PILI,
+              SHANGILIO: commonReading.SHANGILIO,
+              INJILI: commonReading.INJILI,
+            },
+          },
+        ];
+      }
       notes.push(
-        `${saint.jina} ni Kumbukumbu ya Hiari (ngazi 9): haibadilishi masomo ya Misa, bali inaweza kutajwa katika sala.`
+        `${saint.jina} ni Kumbukumbu ya Hiari (ngazi 9): masomo ya siku ya wiki yanaendelea, lakini unaweza kutumia masomo ya ${commonReading?.jina || 'mtakatifu'} kwa hiari.`
       );
+    } else {
+      commonReading = null;
     }
   }
 
@@ -989,6 +1227,7 @@ export function resolveLiturgicalDay(
     saint,
     saintOverridesWeekday,
     saintIsOptional,
+    commonReading,
     fixedFeastKey,
     preface,
     isSpecialRoseDay,

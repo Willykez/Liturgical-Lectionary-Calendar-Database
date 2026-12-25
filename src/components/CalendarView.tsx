@@ -14,7 +14,7 @@ import {
   SWAHILI_MONTHS,
   SWAHILI_WEEKDAYS_SHORT,
 } from '../lib/liturgy';
-import type { LiturgicalConfig } from '../types/lectionary';
+import type { LiturgicalColorKey, LiturgicalConfig } from '../types/lectionary';
 
 interface CalendarViewProps {
   selectedDate: Date;
@@ -69,7 +69,7 @@ export const CalendarView: React.FC<CalendarViewProps> = ({
     }
   };
 
-  const anchorRows = [
+  const anchorRows: { label: string; date: Date; color: LiturgicalColorKey; note?: string }[] = [
     { label: 'Epifania (Tokeo la Bwana)', date: anchors.epiphany, color: 'nyeupe' as const },
     { label: 'Ubatizo wa Bwana', date: anchors.baptismOfLord, color: 'nyeupe' as const },
     { label: 'Jumatano ya Majivu', date: anchors.ashWednesday, color: 'zambarau' as const },
@@ -85,6 +85,12 @@ export const CalendarView: React.FC<CalendarViewProps> = ({
       note: config.keepThursdaySolemnities ? 'Alhamisi' : 'Imehamishiwa Jumapili',
     },
     { label: 'Pentekoste', date: anchors.pentecost, color: 'nyekundu' as const },
+    {
+      label: 'Bikira Maria, Mama wa Kanisa',
+      date: anchors.maryMotherOfChurch,
+      color: 'nyeupe' as const,
+      note: 'Kumbukumbu ya Lazima (Jumatatu baada ya Pentekoste)',
+    },
     { label: 'Utatu Mtakatifu', date: anchors.trinitySunday, color: 'nyeupe' as const },
     {
       label: 'Mwili na Damu ya Kristo',
@@ -93,9 +99,21 @@ export const CalendarView: React.FC<CalendarViewProps> = ({
       note: config.keepThursdaySolemnities ? 'Alhamisi' : 'Imehamishiwa Jumapili',
     },
     { label: 'Moyo Mtakatifu wa Yesu', date: anchors.sacredHeart, color: 'nyeupe' as const },
+    {
+      label: 'Moyo Safi wa Bikira Maria',
+      date: anchors.immaculateHeart,
+      color: 'nyeupe' as const,
+      note: 'Kumbukumbu ya Lazima (Jumamosi baada ya Moyo Mtakatifu)',
+    },
     { label: 'Kristo Mfalme wa Ulimwengu', date: anchors.christTheKing, color: 'nyeupe' as const },
     { label: 'Jumapili ya 1 ya Majilio', date: anchors.firstSundayAdvent, color: 'zambarau' as const },
     { label: 'Familia Takatifu', date: anchors.holyFamily, color: 'nyeupe' as const },
+    ...anchors.transferredFeasts.map((tf) => ({
+      label: tf.title,
+      date: tf.actualDate,
+      color: tf.color,
+      note: tf.reason,
+    })),
   ];
 
   return (

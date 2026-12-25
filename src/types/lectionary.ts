@@ -58,11 +58,38 @@ export interface EasterVigilData {
   INJILI_mwaka_C: string;
 }
 
+export interface CommonAlternative {
+  lebo: string;
+  SOMO_LA_KWANZA: string;
+  WIMBO_WA_KATIKATI: string;
+  SOMO_LA_PILI?: string | null;
+  SHANGILIO: string;
+  INJILI: string;
+}
+
+export interface CommonOfSaintsEntry {
+  jina: string;
+  maelezo: string;
+  SOMO_LA_KWANZA: string;
+  WIMBO_WA_KATIKATI: string;
+  SOMO_LA_PILI?: string | null;
+  SHANGILIO: string;
+  INJILI: string;
+  machaguo_mengine?: CommonAlternative[];
+}
+
+export interface DatasetMetadata {
+  toleo: string;
+  tarehe_ya_sasisho: string;
+  maboresho: string[];
+}
+
 export interface SaintEntry {
   tarehe: string;
   jina: string;
   daraja: 'Sikukuu Kuu' | 'Sikukuu' | 'Kumbukumbu' | 'Kumbukumbu ya Hiari' | string;
   rangi: LiturgicalColorKey | string;
+  common_key?: string;
   wasifu: string;
 }
 
@@ -84,6 +111,16 @@ export interface LiturgicalConfig {
   fixedEpiphanyJan6: boolean;       // false = Epiphany on Sunday in Jan 2–8
 }
 
+export interface TransferredSolemnity {
+  key: string;
+  title: string;
+  nominalDate: Date;
+  actualDate: Date;
+  reason: string;
+  color: LiturgicalColorKey;
+  ngazi: number;
+}
+
 export interface LiturgicalAnchors {
   year: number;
   epiphany: Date;
@@ -96,13 +133,16 @@ export interface LiturgicalAnchors {
   easterSunday: Date;
   ascension: Date;
   pentecost: Date;
+  maryMotherOfChurch: Date;
   trinitySunday: Date;
   corpusChristi: Date;
   sacredHeart: Date;
+  immaculateHeart: Date;
   firstSundayAdvent: Date;
   christTheKing: Date;
   holyFamily: Date;
   secondSundayAfterChristmas: Date | null;
+  transferredFeasts: TransferredSolemnity[];
 }
 
 export interface ReadingVariant {
@@ -140,6 +180,7 @@ export interface ResolvedLiturgicalDay {
   saint: SaintEntry | null;
   saintOverridesWeekday: boolean;
   saintIsOptional: boolean;
+  commonReading?: CommonOfSaintsEntry | null;
   fixedFeastKey?: string;
   preface: PrefaceEntry | null;
   isSpecialRoseDay?: boolean;
@@ -147,12 +188,14 @@ export interface ResolvedLiturgicalDay {
 }
 
 export interface LectionaryDataset {
+  metadata_toleo?: DatasetMetadata;
   majilio: Record<string, any>;
   noeli: Record<string, any>;
   kwaresima: Record<string, any>;
   pasaka: Record<string, any>;
   muda_wa_kawaida: Record<string, any>;
   sikukuu_maalum: Record<string, any>;
+  misa_za_kawaida_za_watakatifu?: Record<string, CommonOfSaintsEntry>;
   rangi_za_liturujia: Record<string, string>;
   mizunguko_ya_miaka: {
     maelezo: string;

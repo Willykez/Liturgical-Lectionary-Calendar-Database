@@ -1545,7 +1545,21 @@
         "SHANGILIO": "Zaburi 118:24",
         "INJILI": "Marko 16:9-15"
       }
-    ]
+    ],
+    "mama_wa_kanisa": {
+      "maelezo": "Kumbukumbu ya Lazima katika Kalenda Kuu ya Kirumi (Jumatatu baada ya Pentekoste, iliyoanzishwa mwaka 2018 na Papa Fransisko).",
+      "SOMO_LA_KWANZA": "Mwanzo 3:9-15, 20",
+      "WIMBO_WA_KATIKATI": "Zaburi 87:1-2, 3+5, 6-7",
+      "SHANGILIO": "Yohana 19:26-27",
+      "INJILI": "Yohana 19:25-34"
+    },
+    "moyo_safi_wa_bikira_maria": {
+      "maelezo": "Kumbukumbu ya Lazima katika Kalenda Kuu ya Kirumi (Jumamosi baada ya Sherehe ya Moyo Mtakatifu wa Yesu).",
+      "SOMO_LA_KWANZA": "Isaya 61:9-11",
+      "WIMBO_WA_KATIKATI": "1 Samweli 2:1, 4-5, 6-7, 8abcd",
+      "SHANGILIO": "Luka 2:19",
+      "INJILI": "Luka 2:41-51"
+    }
   },
   "muda_wa_kawaida": {
     "wiki_01": {
@@ -5443,8 +5457,12 @@
     "nyeusi_black": "Misa za mazishi/wafu (hiari, badala ya zambarau)"
   },
   "mizunguko_ya_miaka": {
-    "maelezo": "Mwaka wa Kiliturujia huanza Jumapili ya kwanza ya Majilio (mwishoni mwa mwaka wa kalenda uliotangulia). Mzunguko wa Dominika (A/B/C) huhusiana na Mwaka wa Kiliturujia (Des-Nov). Mzunguko wa Siku za Wiki (I/II katika Muda wa Kawaida) huhusiana na mwaka wa kalenda: mwaka usio na usawa (odd) = Mzunguko I, mwaka wa usawa (even) = Mzunguko II.",
+    "maelezo": "Mwaka wa Kiliturujia huanza Jumapili ya kwanza ya Majilio (mwishoni mwa mwaka wa kalenda uliotangulia). Mzunguko wa Dominika (A/B/C) huhusiana na Mwaka wa Kiliturujia (Des-Nov). Mzunguko wa Siku za Wiki (I/II katika Muda wa Kawaida) huhusiana na mwaka wa kalenda: mwaka usio na usawa (odd) = Mzunguko I, mwaka wa usawa (even) = Mzunguko II. Jedwali hili limepanuliwa hadi 2020–2050.",
     "mzunguko_wa_dominika": {
+      "2020": "A",
+      "2021": "B",
+      "2022": "C",
+      "2023": "A",
       "2024": "B",
       "2025": "C",
       "2026": "A",
@@ -5456,9 +5474,28 @@
       "2032": "A",
       "2033": "B",
       "2034": "C",
-      "2035": "A"
+      "2035": "A",
+      "2036": "B",
+      "2037": "C",
+      "2038": "A",
+      "2039": "B",
+      "2040": "C",
+      "2041": "A",
+      "2042": "B",
+      "2043": "C",
+      "2044": "A",
+      "2045": "B",
+      "2046": "C",
+      "2047": "A",
+      "2048": "B",
+      "2049": "C",
+      "2050": "A"
     },
     "mzunguko_wa_wiki": {
+      "2020": "II",
+      "2021": "I",
+      "2022": "II",
+      "2023": "I",
       "2024": "II",
       "2025": "I",
       "2026": "II",
@@ -5470,7 +5507,22 @@
       "2032": "II",
       "2033": "I",
       "2034": "II",
-      "2035": "I"
+      "2035": "I",
+      "2036": "II",
+      "2037": "I",
+      "2038": "II",
+      "2039": "I",
+      "2040": "II",
+      "2041": "I",
+      "2042": "II",
+      "2043": "I",
+      "2044": "II",
+      "2045": "I",
+      "2046": "II",
+      "2047": "I",
+      "2048": "II",
+      "2049": "I",
+      "2050": "II"
     }
   },
   "kalenda_ya_watakatifu": [
@@ -5479,595 +5531,800 @@
       "jina": "Basili Mkuu na Gregori wa Nazianzo, maaskofu na walimu wa Kanisa",
       "daraja": "Kumbukumbu",
       "rangi": "nyeupe",
-      "wasifu": "Basili Mkuu (330-379) na Gregori wa Nazianzo (329-390) walikuwa maaskofu wa Kapadokia na marafiki wa karibu waliosoma pamoja Athene. Wote wawili walitetea imani sahihi dhidi ya uzushi wa Uarian na waliandika kazi kubwa za kithiolojia zilizounda msingi wa mafundisho ya Utatu Mtakatifu, ndiyo maana wanaitwa Walimu wa Kanisa."
+      "wasifu": "Basili Mkuu (330-379) na Gregori wa Nazianzo (329-390) walikuwa maaskofu wa Kapadokia na marafiki wa karibu waliosoma pamoja Athene. Wote wawili walitetea imani sahihi dhidi ya uzushi wa Uarian na waliandika kazi kubwa za kithiolojia zilizounda msingi wa mafundisho ya Utatu Mtakatifu, ndiyo maana wanaitwa Walimu wa Kanisa.",
+      "common_key": "wachungaji"
     },
     {
       "tarehe": "Januari 17",
       "jina": "Antoni wa Misri, mtawa",
       "daraja": "Kumbukumbu",
       "rangi": "nyeupe",
-      "wasifu": "Antoni wa Misri (251-356) aliuza mali zake alizorithi na kwenda jangwani kuishi maisha ya sala na kujinyima, na kwa hiyo anajulikana kama baba wa utawa wa Kikristo. Wafuasi wengi walimfuata jangwani wakiiga maisha yake, na hivyo mienendo ya kwanza ya kimonaki ilianzia kwake."
+      "wasifu": "Antoni wa Misri (251-356) aliuza mali zake alizorithi na kwenda jangwani kuishi maisha ya sala na kujinyima, na kwa hiyo anajulikana kama baba wa utawa wa Kikristo. Wafuasi wengi walimfuata jangwani wakiiga maisha yake, na hivyo mienendo ya kwanza ya kimonaki ilianzia kwake.",
+      "common_key": "watakatifu_wanaume_na_wanawake"
+    },
+    {
+      "tarehe": "Januari 20",
+      "jina": "Fabiani, papa, na Sebastiani, mashahidi",
+      "daraja": "Kumbukumbu ya Hiari",
+      "rangi": "nyekundu",
+      "common_key": "mashahidi",
+      "wasifu": "Fabiani alikuwa papa aliyepanga upya Kanisa la Roma kabla ya kuuawa shahidi mwaka 250. Sebastiani alikuwa askari wa Kirumi aliyetetea Wakristo na kuuawa kwa ajili ya imani yake wakati wa mateso ya Diokletiani."
     },
     {
       "tarehe": "Januari 21",
       "jina": "Agnesi, bikira na shahidi",
       "daraja": "Kumbukumbu",
       "rangi": "nyekundu",
-      "wasifu": "Agnesi alikuwa msichana mdogo wa Kirumi, mwenye umri wa miaka kumi na tatu hivi, aliyeuawa mwaka 304 kwa sababu alikataa kuolewa na kuendelea kuahidi ubikira wake kwa Kristo wakati wa mateso ya Diokletiani. Ushujaa wake mdogo umemfanya awe mfano wa usafi na uaminifu tangu karne za kwanza za Kanisa."
+      "wasifu": "Agnesi alikuwa msichana mdogo wa Kirumi, mwenye umri wa miaka kumi na tatu hivi, aliyeuawa mwaka 304 kwa sababu alikataa kuolewa na kuendelea kuahidi ubikira wake kwa Kristo wakati wa mateso ya Diokletiani. Ushujaa wake mdogo umemfanya awe mfano wa usafi na uaminifu tangu karne za kwanza za Kanisa.",
+      "common_key": "mashahidi"
+    },
+    {
+      "tarehe": "Januari 22",
+      "jina": "Vinsenti, shemasi na shahidi",
+      "daraja": "Kumbukumbu ya Hiari",
+      "rangi": "nyekundu",
+      "common_key": "mashahidi",
+      "wasifu": "Vinsenti wa Saragossa (alifariki 304) alikuwa shemasi wa Hispania aliyejulikana kwa ufasaha wake na ujasiri usiotikisika alipoteswa kwa sababu ya imani katika Kristo."
     },
     {
       "tarehe": "Januari 24",
       "jina": "Fransisko wa Sales, askofu na mwalimu",
       "daraja": "Kumbukumbu",
       "rangi": "nyeupe",
-      "wasifu": "Fransisko wa Sales (1567-1622) alikuwa askofu wa Geneva aliyejulikana kwa upole na hekima katika kuwarudisha Wakatoliki waliokuwa wamevutwa na matengenezo ya Kiprotestanti. Aliandika kitabu maarufu 'Utangulizi wa Maisha ya Kiroho' kikiwaelekeza walei jinsi ya kuishi utakatifu katika maisha ya kawaida, ndiyo maana ni mlinzi wa waandishi."
+      "wasifu": "Fransisko wa Sales (1567-1622) alikuwa askofu wa Geneva aliyejulikana kwa upole na hekima katika kuwarudisha Wakatoliki waliokuwa wamevutwa na matengenezo ya Kiprotestanti. Aliandika kitabu maarufu 'Utangulizi wa Maisha ya Kiroho' kikiwaelekeza walei jinsi ya kuishi utakatifu katika maisha ya kawaida, ndiyo maana ni mlinzi wa waandishi.",
+      "common_key": "walimu_wa_kanisa"
     },
     {
       "tarehe": "Januari 25",
       "jina": "Kuongoka kwa Paulo Mtume",
       "daraja": "Sikukuu",
       "rangi": "nyeupe",
-      "wasifu": "Sikukuu hii inakumbuka tukio la Paulo Mtume (aliyeitwa Sauli awali) kukutana na Kristo katika njia ya kwenda Damasko, tukio lililomgeuza kutoka kwa mtesaji wa Wakristo kuwa mmoja wa mitume wakuu wa Injili. Kuongoka kwake kunaadhimishwa kama ushuhuda wa neema ya Mungu ya kubadilisha maisha."
+      "wasifu": "Sikukuu hii inakumbuka tukio la Paulo Mtume (aliyeitwa Sauli awali) kukutana na Kristo katika njia ya kwenda Damasko, tukio lililomgeuza kutoka kwa mtesaji wa Wakristo kuwa mmoja wa mitume wakuu wa Injili. Kuongoka kwake kunaadhimishwa kama ushuhuda wa neema ya Mungu ya kubadilisha maisha.",
+      "common_key": "mitume_na_wainjilisti"
     },
     {
       "tarehe": "Januari 26",
       "jina": "Timotheo na Tito, maaskofu",
       "daraja": "Kumbukumbu",
       "rangi": "nyeupe",
-      "wasifu": "Timotheo na Tito walikuwa wanafunzi na wasaidizi wa karibu wa Paulo Mtume, waliowekwa kuwa maaskofu wa kwanza wa Efeso na Krete. Nyaraka mbili za Paulo kwa Timotheo na moja kwa Tito, zilizo katika Agano Jipya, zinaonyesha uongozi wao katika Kanisa la mwanzo."
+      "wasifu": "Timotheo na Tito walikuwa wanafunzi na wasaidizi wa karibu wa Paulo Mtume, waliowekwa kuwa maaskofu wa kwanza wa Efeso na Krete. Nyaraka mbili za Paulo kwa Timotheo na moja kwa Tito, zilizo katika Agano Jipya, zinaonyesha uongozi wao katika Kanisa la mwanzo.",
+      "common_key": "wachungaji"
     },
     {
       "tarehe": "Januari 28",
       "jina": "Tomaso wa Akwino, padre na mwalimu",
       "daraja": "Kumbukumbu",
       "rangi": "nyeupe",
-      "wasifu": "Tomaso wa Akwino (1225-1274) alikuwa padre Mdominika na mwanateolojia mkubwa zaidi wa Zama za Kati, mwandishi wa 'Summa Theologiae' iliyounganisha imani ya Kikristo na falsafa ya Aristotle. Mafundisho yake bado ni msingi wa theolojia ya Kikatoliki hadi leo, ndiyo maana anaitwa Mwalimu wa Kanisa."
+      "wasifu": "Tomaso wa Akwino (1225-1274) alikuwa padre Mdominika na mwanateolojia mkubwa zaidi wa Zama za Kati, mwandishi wa 'Summa Theologiae' iliyounganisha imani ya Kikristo na falsafa ya Aristotle. Mafundisho yake bado ni msingi wa theolojia ya Kikatoliki hadi leo, ndiyo maana anaitwa Mwalimu wa Kanisa.",
+      "common_key": "walimu_wa_kanisa"
     },
     {
       "tarehe": "Januari 31",
       "jina": "Yohane Bosco, padre",
       "daraja": "Kumbukumbu",
       "rangi": "nyeupe",
-      "wasifu": "Yohane Bosco (1815-1888) alikuwa padre wa Kiitalia aliyejitolea maisha yake kwa vijana maskini na walioachwa mitaani mwa Turin, akianzisha shule na warsha za ufundi. Alianzisha shirika la Wasalezia ambalo bado linaendelea na kazi ya elimu na malezi ya vijana duniani kote."
+      "wasifu": "Yohane Bosco (1815-1888) alikuwa padre wa Kiitalia aliyejitolea maisha yake kwa vijana maskini na walioachwa mitaani mwa Turin, akianzisha shule na warsha za ufundi. Alianzisha shirika la Wasalezia ambalo bado linaendelea na kazi ya elimu na malezi ya vijana duniani kote.",
+      "common_key": "wachungaji"
     },
     {
       "tarehe": "Februari 3",
       "jina": "Blasi, askofu na shahidi",
       "daraja": "Kumbukumbu ya Hiari",
       "rangi": "nyekundu",
-      "wasifu": "Blasi alikuwa askofu wa Sebaste (Armenia ya leo) aliyeuawa shahidi karibu mwaka 316, akijulikana kwa kuponya magonjwa ya koo kabla ya kifo chake. Kwa sababu hiyo, Wakatoliki wengi husali kwake wakiombea afya ya koo hasa siku ya kumbukumbu yake."
+      "wasifu": "Blasi alikuwa askofu wa Sebaste (Armenia ya leo) aliyeuawa shahidi karibu mwaka 316, akijulikana kwa kuponya magonjwa ya koo kabla ya kifo chake. Kwa sababu hiyo, Wakatoliki wengi husali kwake wakiombea afya ya koo hasa siku ya kumbukumbu yake.",
+      "common_key": "mashahidi"
     },
     {
       "tarehe": "Februari 5",
       "jina": "Agata, bikira na shahidi",
       "daraja": "Kumbukumbu",
       "rangi": "nyekundu",
-      "wasifu": "Agata alikuwa bikira Mkristo wa Sisilia aliyeteswa vikali na kuuawa karibu mwaka 251 kwa kukataa kuachana na imani yake na kumkubali mwombaji tajiri aliyemtaka aoe. Ni mmoja wa mashahidi wa mapema zaidi wanaoheshimiwa sana katika Kanisa la Roma."
+      "wasifu": "Agata alikuwa bikira Mkristo wa Sisilia aliyeteswa vikali na kuuawa karibu mwaka 251 kwa kukataa kuachana na imani yake na kumkubali mwombaji tajiri aliyemtaka aoe. Ni mmoja wa mashahidi wa mapema zaidi wanaoheshimiwa sana katika Kanisa la Roma.",
+      "common_key": "mashahidi"
     },
     {
       "tarehe": "Februari 6",
       "jina": "Paulo Miki na wenzake, mashahidi",
       "daraja": "Kumbukumbu",
       "rangi": "nyekundu",
-      "wasifu": "Paulo Miki na wenzake ishirini na wasita walikuwa Wakristo wa Japani (wamisionari na waumini wa kienyeji) waliosulubiwa Nagasaki mwaka 1597 wakati wa mateso dhidi ya Ukristo nchini Japani. Ushuhuda wao ulikuwa mwanzo wa mateso makubwa yaliyofuata dhidi ya Wakristo wa Japani kwa karne nyingi."
+      "wasifu": "Paulo Miki na wenzake ishirini na wasita walikuwa Wakristo wa Japani (wamisionari na waumini wa kienyeji) waliosulubiwa Nagasaki mwaka 1597 wakati wa mateso dhidi ya Ukristo nchini Japani. Ushuhuda wao ulikuwa mwanzo wa mateso makubwa yaliyofuata dhidi ya Wakristo wa Japani kwa karne nyingi.",
+      "common_key": "mashahidi"
+    },
+    {
+      "tarehe": "Februari 8",
+      "jina": "Yosefina Bakhita, bikira",
+      "daraja": "Kumbukumbu ya Hiari",
+      "rangi": "nyeupe",
+      "common_key": "mabikira",
+      "wasifu": "Yosefina Bakhita (1869-1947) alizaliwa Darfur, Sudan, akatekwa na kuuzwa utumwani kabla ya kupata uhuru nchini Italia ambapo alibatizwa na kujiunga na Masista wa Canossa. Anakumbukwa kwa upole wake, msamaha, na tumaini lisiloshindwa."
     },
     {
       "tarehe": "Februari 10",
       "jina": "Skolastika, bikira",
       "daraja": "Kumbukumbu",
       "rangi": "nyeupe",
-      "wasifu": "Skolastika (480-543) alikuwa dada yake Benedikto wa Nursia na mwanzilishi wa maisha ya kimonaki kwa wanawake katika mfumo wa Kibenedikto. Hadithi maarufu inasimulia jinsi sala yake ilivyosababisha dhoruba iliyomlazimu kaka yake kukaa naye usiku mzima wa mazungumzo ya kiroho."
+      "wasifu": "Skolastika (480-543) alikuwa dada yake Benedikto wa Nursia na mwanzilishi wa maisha ya kimonaki kwa wanawake katika mfumo wa Kibenedikto. Hadithi maarufu inasimulia jinsi sala yake ilivyosababisha dhoruba iliyomlazimu kaka yake kukaa naye usiku mzima wa mazungumzo ya kiroho.",
+      "common_key": "mabikira"
     },
     {
       "tarehe": "Februari 14",
       "jina": "Kirili, mtawa, na Methodio, askofu",
       "daraja": "Kumbukumbu",
       "rangi": "nyeupe",
-      "wasifu": "Kirili na Methodio (karne ya 9) walikuwa ndugu wamisionari kutoka Uthesalonike walioleta Injili kwa watu wa Slavic, wakitengeneza alfabeti ya Kislavoni (msingi wa Kisirili) ili kutafsiri Biblia na liturujia. Wanaheshimiwa kama walinzi wa Ulaya pamoja na Benedikto."
+      "wasifu": "Kirili na Methodio (karne ya 9) walikuwa ndugu wamisionari kutoka Uthesalonike walioleta Injili kwa watu wa Slavic, wakitengeneza alfabeti ya Kislavoni (msingi wa Kisirili) ili kutafsiri Biblia na liturujia. Wanaheshimiwa kama walinzi wa Ulaya pamoja na Benedikto.",
+      "common_key": "wachungaji"
     },
     {
       "tarehe": "Februari 22",
       "jina": "Kiti cha Petro Mtume",
       "daraja": "Sikukuu",
       "rangi": "nyeupe",
-      "wasifu": "Sikukuu hii haihusu mtu bali mamlaka ya kichungaji aliyopewa Petro Mtume na Kristo mwenyewe ('Wewe ni Petro, na juu ya mwamba huu nitalijenga Kanisa langu'). Inaadhimisha umoja wa Kanisa Katoliki chini ya huduma ya Papa kama mrithi wa Petro."
+      "wasifu": "Sikukuu hii haihusu mtu bali mamlaka ya kichungaji aliyopewa Petro Mtume na Kristo mwenyewe ('Wewe ni Petro, na juu ya mwamba huu nitalijenga Kanisa langu'). Inaadhimisha umoja wa Kanisa Katoliki chini ya huduma ya Papa kama mrithi wa Petro.",
+      "common_key": "mitume_na_wainjilisti"
     },
     {
       "tarehe": "Februari 23",
       "jina": "Polikapo, askofu na shahidi",
       "daraja": "Kumbukumbu",
       "rangi": "nyekundu",
-      "wasifu": "Polikapo (69-155) alikuwa askofu wa Smirna aliyefundishwa moja kwa moja na Yohane Mtume, na hivyo ni kiungo muhimu kati ya mitume na Kanisa la vizazi vilivyofuata. Aliuawa akiwa mzee sana, akikataa kumkana Kristo licha ya vitisho vya moto, akisema alikuwa amemtumikia Kristo miaka themanini na sita."
+      "wasifu": "Polikapo (69-155) alikuwa askofu wa Smirna aliyefundishwa moja kwa moja na Yohane Mtume, na hivyo ni kiungo muhimu kati ya mitume na Kanisa la vizazi vilivyofuata. Aliuawa akiwa mzee sana, akikataa kumkana Kristo licha ya vitisho vya moto, akisema alikuwa amemtumikia Kristo miaka themanini na sita.",
+      "common_key": "mashahidi"
     },
     {
       "tarehe": "Machi 7",
       "jina": "Perpetua na Felisita, mashahidi",
       "daraja": "Kumbukumbu",
       "rangi": "nyekundu",
-      "wasifu": "Perpetua na Felisita walikuwa akina mama wawili Wakristo wa Karthago (mmoja mtukufu, mwingine mtumwa) waliouawa katika uwanja wa michezo mwaka 203 kwa kukataa kuabudu miungu ya Kirumi. Shajara ya Perpetua mwenyewe, iliyoandikwa gerezani, ni mojawapo ya maandishi ya kwanza kabisa ya Kikristo yaliyoandikwa na mwanamke."
+      "wasifu": "Perpetua na Felisita walikuwa akina mama wawili Wakristo wa Karthago (mmoja mtukufu, mwingine mtumwa) waliouawa katika uwanja wa michezo mwaka 203 kwa kukataa kuabudu miungu ya Kirumi. Shajara ya Perpetua mwenyewe, iliyoandikwa gerezani, ni mojawapo ya maandishi ya kwanza kabisa ya Kikristo yaliyoandikwa na mwanamke.",
+      "common_key": "mashahidi"
+    },
+    {
+      "tarehe": "Machi 17",
+      "jina": "Patriki, askofu",
+      "daraja": "Kumbukumbu ya Hiari",
+      "rangi": "nyeupe",
+      "common_key": "wachungaji",
+      "wasifu": "Patriki (karne ya 5) alitekwa ujanani na kupelekwa Ireland kama mtumwa, lakini baada ya kutoroka alirudi kama askofu na mmisionari. Alihubiri Injili kote kisiwani na kuheshimiwa kama mlinzi wa Ireland."
     },
     {
       "tarehe": "Aprili 7",
       "jina": "Yohane Batista de la Salle, padre",
       "daraja": "Kumbukumbu",
       "rangi": "nyeupe",
-      "wasifu": "Yohane Batista de la Salle (1651-1719) alikuwa padre Mfaransa aliyeacha mali na cheo chake ili kujitolea kikamilifu kwa elimu ya watoto maskini, akianzisha shirika la Ndugu wa Shule za Kikristo. Anaheshimiwa kama mlinzi wa walimu na waalimu wa dini kwa kuanzisha mbinu za kisasa za ualimu wa darasa."
+      "wasifu": "Yohane Batista de la Salle (1651-1719) alikuwa padre Mfaransa aliyeacha mali na cheo chake ili kujitolea kikamilifu kwa elimu ya watoto maskini, akianzisha shirika la Ndugu wa Shule za Kikristo. Anaheshimiwa kama mlinzi wa walimu na waalimu wa dini kwa kuanzisha mbinu za kisasa za ualimu wa darasa.",
+      "common_key": "wachungaji"
     },
     {
       "tarehe": "Aprili 11",
       "jina": "Stanislaus, askofu na shahidi",
       "daraja": "Kumbukumbu",
       "rangi": "nyekundu",
-      "wasifu": "Stanislaus (1030-1079) alikuwa askofu wa Krakow, Poland, aliyeuawa na Mfalme Boleslao wa Pili baada ya kumkemea mfalme hadharani kwa dhuluma zake. Kifo chake kilifanya awe mlinzi mkuu wa taifa la Poland na ishara ya ujasiri wa maaskofu dhidi ya dhuluma ya watawala."
+      "wasifu": "Stanislaus (1030-1079) alikuwa askofu wa Krakow, Poland, aliyeuawa na Mfalme Boleslao wa Pili baada ya kumkemea mfalme hadharani kwa dhuluma zake. Kifo chake kilifanya awe mlinzi mkuu wa taifa la Poland na ishara ya ujasiri wa maaskofu dhidi ya dhuluma ya watawala.",
+      "common_key": "mashahidi"
+    },
+    {
+      "tarehe": "Aprili 23",
+      "jina": "Georgi, shahidi",
+      "daraja": "Kumbukumbu ya Hiari",
+      "rangi": "nyekundu",
+      "common_key": "mashahidi",
+      "wasifu": "Georgi alikuwa askari shahidi wa karne ya 4 kutoka Kapadokia aliyeuawa wakati wa mateso ya Diokletiani. Uaminifu wake kwa Kristo ulimfanya aheshimiwe katika Kanisa la Mashariki na Magharibi."
     },
     {
       "tarehe": "Aprili 25",
       "jina": "Marko Mwinjilisti",
       "daraja": "Sikukuu",
       "rangi": "nyekundu",
-      "wasifu": "Marko Mwinjilisti aliandika Injili ya pili katika Agano Jipya, ikizingatiwa kuwa fupi zaidi na ya haraka zaidi kimwendo, ikitegemea mahubiri ya Petro Mtume aliyekuwa mfasiri wake. Anaonyeshwa kwa ishara ya simba na anaheshimiwa kama mlinzi wa Venice."
+      "wasifu": "Marko Mwinjilisti aliandika Injili ya pili katika Agano Jipya, ikizingatiwa kuwa fupi zaidi na ya haraka zaidi kimwendo, ikitegemea mahubiri ya Petro Mtume aliyekuwa mfasiri wake. Anaonyeshwa kwa ishara ya simba na anaheshimiwa kama mlinzi wa Venice.",
+      "common_key": "mitume_na_wainjilisti"
     },
     {
       "tarehe": "Aprili 29",
       "jina": "Katarina wa Siena, bikira na mwalimu",
       "daraja": "Kumbukumbu",
       "rangi": "nyeupe",
-      "wasifu": "Katarina wa Siena (1347-1380) alikuwa bikira wa kawaida, mshiriki wa tatu wa Kidominika, aliyekuwa na ushawishi mkubwa kisiasa na kiroho hadi akamshawishi Papa kurudisha kiti chake kutoka Avignon kwenda Roma. Maandishi yake ya kiroho yalimfanya awe mwanamke wa kwanza kutangazwa Mwalimu wa Kanisa pamoja na Teresa wa Avila."
+      "wasifu": "Katarina wa Siena (1347-1380) alikuwa bikira wa kawaida, mshiriki wa tatu wa Kidominika, aliyekuwa na ushawishi mkubwa kisiasa na kiroho hadi akamshawishi Papa kurudisha kiti chake kutoka Avignon kwenda Roma. Maandishi yake ya kiroho yalimfanya awe mwanamke wa kwanza kutangazwa Mwalimu wa Kanisa pamoja na Teresa wa Avila.",
+      "common_key": "walimu_wa_kanisa"
     },
     {
       "tarehe": "Mei 1",
       "jina": "Yosefu Fundi (Yosefu Mfanyakazi)",
       "daraja": "Kumbukumbu ya Hiari",
       "rangi": "nyeupe",
-      "wasifu": "Sikukuu hii ilianzishwa na Papa Pio wa Kumi na Mbili mwaka 1955 kumheshimu Yosefu, mume wa Bikira Maria, kama fundi seremala aliyefanya kazi kwa uaminifu ili kulisha familia yake takatifu. Inaadhimishwa pia siku ya Wafanyakazi Duniani, ikisisitiza heshima ya kazi ya mikono."
+      "wasifu": "Sikukuu hii ilianzishwa na Papa Pio wa Kumi na Mbili mwaka 1955 kumheshimu Yosefu, mume wa Bikira Maria, kama fundi seremala aliyefanya kazi kwa uaminifu ili kulisha familia yake takatifu. Inaadhimishwa pia siku ya Wafanyakazi Duniani, ikisisitiza heshima ya kazi ya mikono.",
+      "common_key": "watakatifu_wanaume_na_wanawake"
     },
     {
       "tarehe": "Mei 2",
       "jina": "Athanasi, askofu na mwalimu",
       "daraja": "Kumbukumbu",
       "rangi": "nyeupe",
-      "wasifu": "Athanasi (296-373) alikuwa askofu wa Aleksandria aliyepigania kwa nguvu imani sahihi ya Kiungu cha Yesu Kristo dhidi ya uzushi wa Uarian, hata ikimlazimu kuhamishwa uhamishoni mara tano. Uthabiti wake ulisaidia kuokoa mafundisho ya Mtaguso wa Nisea (mwaka 325)."
+      "wasifu": "Athanasi (296-373) alikuwa askofu wa Aleksandria aliyepigania kwa nguvu imani sahihi ya Kiungu cha Yesu Kristo dhidi ya uzushi wa Uarian, hata ikimlazimu kuhamishwa uhamishoni mara tano. Uthabiti wake ulisaidia kuokoa mafundisho ya Mtaguso wa Nisea (mwaka 325).",
+      "common_key": "walimu_wa_kanisa"
     },
     {
       "tarehe": "Mei 3",
       "jina": "Filipo na Yakobo, mitume",
       "daraja": "Sikukuu",
       "rangi": "nyekundu",
-      "wasifu": "Filipo na Yakobo (Yakobo mdogo) walikuwa miongoni mwa mitume kumi na wawili wa Yesu. Filipo alimwongoza Bartholomayo (Nathanaeli) kwa Kristo, na Yakobo mdogo anahusishwa na Waraka wa Yakobo katika Agano Jipya."
+      "wasifu": "Filipo na Yakobo (Yakobo mdogo) walikuwa miongoni mwa mitume kumi na wawili wa Yesu. Filipo alimwongoza Bartholomayo (Nathanaeli) kwa Kristo, na Yakobo mdogo anahusishwa na Waraka wa Yakobo katika Agano Jipya.",
+      "common_key": "mitume_na_wainjilisti"
+    },
+    {
+      "tarehe": "Mei 13",
+      "jina": "Bikira Maria wa Fatima",
+      "daraja": "Kumbukumbu ya Hiari",
+      "rangi": "nyeupe",
+      "common_key": "bikira_maria",
+      "wasifu": "Kumbukumbu hii inaheshimu kutokea kwa Bikira Maria kwa watoto watatu wachungaji — Lusia, Fransisko na Yasinta — huko Fatima, Ureno, mwaka 1917, akitoa wito wa sala, toba na amani duniani."
     },
     {
       "tarehe": "Mei 14",
       "jina": "Mathiya, mtume",
       "daraja": "Sikukuu",
       "rangi": "nyekundu",
-      "wasifu": "Mathiya alichaguliwa na mitume kwa kura kuchukua nafasi ya Yuda Iskariote baada ya usaliti na kifo chake, kama inavyosimuliwa katika Matendo ya Mitume sura ya kwanza. Ni mtume pekee aliyeteuliwa baada ya kupaa kwa Kristo mbinguni badala ya kuitwa moja kwa moja na Yesu."
+      "wasifu": "Mathiya alichaguliwa na mitume kwa kura kuchukua nafasi ya Yuda Iskariote baada ya usaliti na kifo chake, kama inavyosimuliwa katika Matendo ya Mitume sura ya kwanza. Ni mtume pekee aliyeteuliwa baada ya kupaa kwa Kristo mbinguni badala ya kuitwa moja kwa moja na Yesu.",
+      "common_key": "mitume_na_wainjilisti"
     },
     {
       "tarehe": "Mei 26",
       "jina": "Filipo Neri, padre",
       "daraja": "Kumbukumbu",
       "rangi": "nyeupe",
-      "wasifu": "Filipo Neri (1515-1595) alikuwa padre wa Kirumi mchangamfu, aliyejulikana kama 'Mtani wa Roma' kwa ucheshi wake, aliyewaleta vijana wengi karibu na Kanisa kupitia sala rahisi na muziki. Alianzisha Oratorio ya Roma, jumuiya ya mapadre wanaoishi pamoja bila nadhiri rasmi."
+      "wasifu": "Filipo Neri (1515-1595) alikuwa padre wa Kirumi mchangamfu, aliyejulikana kama 'Mtani wa Roma' kwa ucheshi wake, aliyewaleta vijana wengi karibu na Kanisa kupitia sala rahisi na muziki. Alianzisha Oratorio ya Roma, jumuiya ya mapadre wanaoishi pamoja bila nadhiri rasmi.",
+      "common_key": "wachungaji"
     },
     {
       "tarehe": "Mei 31",
       "jina": "Kutembelewa kwa Bikira Maria",
       "daraja": "Sikukuu",
       "rangi": "nyeupe",
-      "wasifu": "Sikukuu hii inaadhimisha safari ya Bikira Maria kwenda kumtembelea binamu yake Elizabeti mara tu baada ya Tangazo la Malaika, tukio lililozalisha wimbo wa Magnificat na salamu ya Elizabeti 'Umebarikiwa kati ya wanawake'. Ni mfano wa huduma na furaha ya kumbeba Kristo kwa wengine."
+      "wasifu": "Sikukuu hii inaadhimisha safari ya Bikira Maria kwenda kumtembelea binamu yake Elizabeti mara tu baada ya Tangazo la Malaika, tukio lililozalisha wimbo wa Magnificat na salamu ya Elizabeti 'Umebarikiwa kati ya wanawake'. Ni mfano wa huduma na furaha ya kumbeba Kristo kwa wengine.",
+      "common_key": "bikira_maria"
     },
     {
       "tarehe": "Juni 1",
       "jina": "Yustini, shahidi",
       "daraja": "Kumbukumbu",
       "rangi": "nyekundu",
-      "wasifu": "Yustini (100-165) alikuwa mwanafalsafa Mgiriki aliyeongoka Ukristo na kuwa mtetezi mkuu wa kwanza wa imani (mwandishi wa 'Apolojia') kwa watawala wa Kirumi. Aliuawa Roma pamoja na wanafunzi wake baada ya kukataa kuabudu miungu ya kipagani."
+      "wasifu": "Yustini (100-165) alikuwa mwanafalsafa Mgiriki aliyeongoka Ukristo na kuwa mtetezi mkuu wa kwanza wa imani (mwandishi wa 'Apolojia') kwa watawala wa Kirumi. Aliuawa Roma pamoja na wanafunzi wake baada ya kukataa kuabudu miungu ya kipagani.",
+      "common_key": "mashahidi"
     },
     {
       "tarehe": "Juni 3",
       "jina": "Karoli Lwanga na wenzake, mashahidi wa Uganda",
       "daraja": "Kumbukumbu",
       "rangi": "nyekundu",
-      "wasifu": "Karoli Lwanga na wenzake ishirini na mmoja walikuwa vijana watumishi wa mfalme Mwanga wa Buganda (Uganda ya leo) walioteketezwa kwa moto mwaka 1886 kwa kukataa kuacha imani yao ya Kikristo na tabia mbaya za mfalme. Ni mashahidi wa kwanza wa Afrika mashariki na wanaheshimiwa sana katika Kanisa la Kiafrika."
+      "wasifu": "Karoli Lwanga na wenzake ishirini na mmoja walikuwa vijana watumishi wa mfalme Mwanga wa Buganda (Uganda ya leo) walioteketezwa kwa moto mwaka 1886 kwa kukataa kuacha imani yao ya Kikristo na tabia mbaya za mfalme. Ni mashahidi wa kwanza wa Afrika mashariki na wanaheshimiwa sana katika Kanisa la Kiafrika.",
+      "common_key": "mashahidi"
     },
     {
       "tarehe": "Juni 5",
       "jina": "Bonifasi, askofu na shahidi",
       "daraja": "Kumbukumbu",
       "rangi": "nyekundu",
-      "wasifu": "Bonifasi (675-754) alikuwa mtawa Mwingereza aliyeitwa 'Mtume wa Wajerumani' kwa kazi yake kubwa ya kuhubiri Injili miongoni mwa makabila ya Kijerumani ya kipagani. Aliuawa shahidi na kikundi cha wapagani alipokuwa akiwabatiza waongofu wapya nchini Ufrisia."
+      "wasifu": "Bonifasi (675-754) alikuwa mtawa Mwingereza aliyeitwa 'Mtume wa Wajerumani' kwa kazi yake kubwa ya kuhubiri Injili miongoni mwa makabila ya Kijerumani ya kipagani. Aliuawa shahidi na kikundi cha wapagani alipokuwa akiwabatiza waongofu wapya nchini Ufrisia.",
+      "common_key": "mashahidi"
     },
     {
       "tarehe": "Juni 11",
       "jina": "Barnaba, mtume",
       "daraja": "Kumbukumbu",
       "rangi": "nyekundu",
-      "wasifu": "Barnaba alikuwa Mlawi wa Kiyahudi aliyemtambulisha Paulo kwa mitume baada ya kuongoka kwake, na baadaye alisafiri pamoja na Paulo katika safari za kwanza za kimisionari zilizotajwa katika Matendo ya Mitume. Ijapokuwa hakuwa mmoja wa mitume kumi na wawili, Kanisa la mwanzo lilimwita 'mtume' kwa kazi yake kubwa ya uinjilishaji."
+      "wasifu": "Barnaba alikuwa Mlawi wa Kiyahudi aliyemtambulisha Paulo kwa mitume baada ya kuongoka kwake, na baadaye alisafiri pamoja na Paulo katika safari za kwanza za kimisionari zilizotajwa katika Matendo ya Mitume. Ijapokuwa hakuwa mmoja wa mitume kumi na wawili, Kanisa la mwanzo lilimwita 'mtume' kwa kazi yake kubwa ya uinjilishaji.",
+      "common_key": "mitume_na_wainjilisti"
     },
     {
       "tarehe": "Juni 13",
       "jina": "Antoni wa Padua, padre na mwalimu",
       "daraja": "Kumbukumbu",
       "rangi": "nyeupe",
-      "wasifu": "Antoni wa Padua (1195-1231) alikuwa padre Mfransisko Mreno aliyejulikana kwa mahubiri yenye nguvu na ujuzi mkubwa wa Maandiko, hivyo akatangazwa Mwalimu wa Kanisa. Anaombwa sana na waumini wanaotafuta vitu vilivyopotea, jadi iliyoanzia hadithi za maisha yake."
+      "wasifu": "Antoni wa Padua (1195-1231) alikuwa padre Mfransisko Mreno aliyejulikana kwa mahubiri yenye nguvu na ujuzi mkubwa wa Maandiko, hivyo akatangazwa Mwalimu wa Kanisa. Anaombwa sana na waumini wanaotafuta vitu vilivyopotea, jadi iliyoanzia hadithi za maisha yake.",
+      "common_key": "walimu_wa_kanisa"
     },
     {
       "tarehe": "Juni 21",
       "jina": "Aloizi Gonzaga, mtawa",
       "daraja": "Kumbukumbu",
       "rangi": "nyeupe",
-      "wasifu": "Aloizi Gonzaga (1568-1591) alikuwa kijana mtukufu Mwitaliano aliyeacha urithi wake wa kifalme ili kujiunga na Wajesuiti, akijitolea kuwahudumia wagonjwa wa tauni mjini Roma ambako aliambukizwa na kufariki akiwa na miaka ishirini na tatu tu. Ni mlinzi wa vijana wanafunzi kwa sababu ya usafi na bidii yake ya ujana."
+      "wasifu": "Aloizi Gonzaga (1568-1591) alikuwa kijana mtukufu Mwitaliano aliyeacha urithi wake wa kifalme ili kujiunga na Wajesuiti, akijitolea kuwahudumia wagonjwa wa tauni mjini Roma ambako aliambukizwa na kufariki akiwa na miaka ishirini na tatu tu. Ni mlinzi wa vijana wanafunzi kwa sababu ya usafi na bidii yake ya ujana.",
+      "common_key": "watakatifu_wanaume_na_wanawake"
+    },
+    {
+      "tarehe": "Juni 22",
+      "jina": "Yohane Fisher, askofu, na Tomaso More, mashahidi",
+      "daraja": "Kumbukumbu ya Hiari",
+      "rangi": "nyekundu",
+      "common_key": "mashahidi",
+      "wasifu": "Yohane Fisher na Tomaso More waliuawa mwaka 1535 nchini Uingereza kwa kukataa kuikana mamlaka ya Papa na dhamiri zao za Kikristo. Wanaheshimiwa kama mifano ya uaminifu kwa ukweli."
+    },
+    {
+      "tarehe": "Juni 27",
+      "jina": "Kirili wa Aleksandria, askofu na mwalimu",
+      "daraja": "Kumbukumbu ya Hiari",
+      "rangi": "nyeupe",
+      "common_key": "walimu_wa_kanisa",
+      "wasifu": "Kirili wa Aleksandria (376-444) alikuwa askofu aliyeongoza Mtaguso wa Efeso (431) uliofafanua umoja wa Kristo na kumtangaza Bikira Maria kuwa Mama wa Mungu (Theotokos)."
     },
     {
       "tarehe": "Juni 28",
       "jina": "Irene wa Lyon, askofu na shahidi",
       "daraja": "Kumbukumbu",
       "rangi": "nyekundu",
-      "wasifu": "Irene wa Lyon (130-202) alikuwa askofu na mwanafunzi wa Polikapo, mwandishi wa kazi kubwa 'Adversus Haereses' iliyokataa uzushi wa Ugnostiki na kuelezea mfululizo wa mitume kama kigezo cha imani sahihi. Anachukuliwa kuwa mmoja wa waanzilishi wa theolojia ya kimfumo ya Kikristo."
+      "wasifu": "Irene wa Lyon (130-202) alikuwa askofu na mwanafunzi wa Polikapo, mwandishi wa kazi kubwa 'Adversus Haereses' iliyokataa uzushi wa Ugnostiki na kuelezea mfululizo wa mitume kama kigezo cha imani sahihi. Anachukuliwa kuwa mmoja wa waanzilishi wa theolojia ya kimfumo ya Kikristo.",
+      "common_key": "mashahidi"
     },
     {
       "tarehe": "Julai 3",
       "jina": "Tomaso, mtume",
       "daraja": "Sikukuu",
       "rangi": "nyekundu",
-      "wasifu": "Tomaso Mtume anajulikana zaidi kwa kutilia shaka Ufufuko wa Yesu mpaka alipoona na kugusa majeraha yake, tukio lililozaa maneno maarufu 'Bwana wangu na Mungu wangu'. Mapokeo yanasema baadaye alisafiri hadi India kueneza Injili, ndiyo maana Wakristo wa Mtakatifu Tomaso wa India wanadai asili yao kwake."
+      "wasifu": "Tomaso Mtume anajulikana zaidi kwa kutilia shaka Ufufuko wa Yesu mpaka alipoona na kugusa majeraha yake, tukio lililozaa maneno maarufu 'Bwana wangu na Mungu wangu'. Mapokeo yanasema baadaye alisafiri hadi India kueneza Injili, ndiyo maana Wakristo wa Mtakatifu Tomaso wa India wanadai asili yao kwake.",
+      "common_key": "mitume_na_wainjilisti"
+    },
+    {
+      "tarehe": "Julai 6",
+      "jina": "Maria Goretti, bikira na shahidi",
+      "daraja": "Kumbukumbu ya Hiari",
+      "rangi": "nyekundu",
+      "common_key": "mashahidi",
+      "wasifu": "Maria Goretti (1890-1902) alikuwa msichana mdogo wa Italia aliyeuawa kwa kutetea usafi wake wa Kikristo. Kabla ya kufariki alimsamehe muuaji wake, akiwa mfano mkuu wa msamaha na utakatifu wa vijana."
     },
     {
       "tarehe": "Julai 11",
       "jina": "Benedikto, mtawa",
       "daraja": "Kumbukumbu",
       "rangi": "nyeupe",
-      "wasifu": "Benedikto wa Nursia (480-547) ni baba wa utawa wa Magharibi, mwandishi wa 'Kanuni ya Benedikto' inayosisitiza sala na kazi ('ora et labora') kama msingi wa maisha ya kimonaki. Nyumba za watawa alizoanzisha, hasa Monte Cassino, zilihifadhi elimu na utamaduni wa Ulaya wakati wa Zama za Giza."
+      "wasifu": "Benedikto wa Nursia (480-547) ni baba wa utawa wa Magharibi, mwandishi wa 'Kanuni ya Benedikto' inayosisitiza sala na kazi ('ora et labora') kama msingi wa maisha ya kimonaki. Nyumba za watawa alizoanzisha, hasa Monte Cassino, zilihifadhi elimu na utamaduni wa Ulaya wakati wa Zama za Giza.",
+      "common_key": "watakatifu_wanaume_na_wanawake"
     },
     {
       "tarehe": "Julai 15",
       "jina": "Bonaventura, askofu na mwalimu",
       "daraja": "Kumbukumbu",
       "rangi": "nyeupe",
-      "wasifu": "Bonaventura (1221-1274) alikuwa padre Mfransisko na askofu, mwanateolojia mkuu aliyeongoza shirika la Wafransisko na kuandika tafsiri za kina za maisha ya kiroho yaliyounganisha fumbo na akili. Alitangazwa Mwalimu wa Kanisa kwa mchango wake mkubwa wa kithiolojia."
+      "wasifu": "Bonaventura (1221-1274) alikuwa padre Mfransisko na askofu, mwanateolojia mkuu aliyeongoza shirika la Wafransisko na kuandika tafsiri za kina za maisha ya kiroho yaliyounganisha fumbo na akili. Alitangazwa Mwalimu wa Kanisa kwa mchango wake mkubwa wa kithiolojia.",
+      "common_key": "walimu_wa_kanisa"
     },
     {
       "tarehe": "Julai 22",
       "jina": "Maria Magdalena",
       "daraja": "Sikukuu",
       "rangi": "nyeupe",
-      "wasifu": "Maria Magdalena alikuwa mfuasi wa karibu wa Yesu aliyeponywa na kutoka kwake pepo, na alikuwa shahidi wa kwanza wa Ufufuko, akimwambia mitume habari njema, ndiyo maana anaitwa 'Mtume kwa Mitume'. Sikukuu yake ilipandishwa hadhi kuwa Sikukuu na Papa Fransisko mwaka 2016."
+      "wasifu": "Maria Magdalena alikuwa mfuasi wa karibu wa Yesu aliyeponywa na kutoka kwake pepo, na alikuwa shahidi wa kwanza wa Ufufuko, akimwambia mitume habari njema, ndiyo maana anaitwa 'Mtume kwa Mitume'. Sikukuu yake ilipandishwa hadhi kuwa Sikukuu na Papa Fransisko mwaka 2016.",
+      "common_key": "watakatifu_wanaume_na_wanawake"
     },
     {
       "tarehe": "Julai 25",
       "jina": "Yakobo, mtume",
       "daraja": "Sikukuu",
       "rangi": "nyekundu",
-      "wasifu": "Yakobo Mtume (Yakobo mkubwa), ndugu wa Yohane Mwinjilisti, alikuwa mmoja wa wanafunzi watatu wa karibu zaidi wa Yesu waliokuwepo wakati wa Kubadilika Sura. Ndiye mtume wa kwanza kuuawa shahidi (mwaka 44), na mapokeo yanamhusisha na madhabahu ya Santiago de Compostela nchini Hispania."
+      "wasifu": "Yakobo Mtume (Yakobo mkubwa), ndugu wa Yohane Mwinjilisti, alikuwa mmoja wa wanafunzi watatu wa karibu zaidi wa Yesu waliokuwepo wakati wa Kubadilika Sura. Ndiye mtume wa kwanza kuuawa shahidi (mwaka 44), na mapokeo yanamhusisha na madhabahu ya Santiago de Compostela nchini Hispania.",
+      "common_key": "mitume_na_wainjilisti"
     },
     {
       "tarehe": "Julai 26",
       "jina": "Yohakimu na Anna, wazazi wa Bikira Maria",
       "daraja": "Kumbukumbu",
       "rangi": "nyeupe",
-      "wasifu": "Yohakimu na Anna ni majina yanayotokana na mapokeo ya Kanisa la mwanzo yakiwataja wazazi wa Bikira Maria, ijapokuwa hawatajwi kwa majina katika Injili. Wanaheshimiwa kama mfano wa familia takatifu iliyomlea Maria kwa imani na upendo kabla ya kuzaliwa kwa Yesu."
+      "wasifu": "Yohakimu na Anna ni majina yanayotokana na mapokeo ya Kanisa la mwanzo yakiwataja wazazi wa Bikira Maria, ijapokuwa hawatajwi kwa majina katika Injili. Wanaheshimiwa kama mfano wa familia takatifu iliyomlea Maria kwa imani na upendo kabla ya kuzaliwa kwa Yesu.",
+      "common_key": "mabikira"
     },
     {
       "tarehe": "Julai 29",
       "jina": "Marta, Maria na Lazaro wa Bethania",
       "daraja": "Kumbukumbu",
       "rangi": "nyeupe",
-      "wasifu": "Marta, Maria na Lazaro walikuwa ndugu watatu wa Bethania waliokuwa marafiki wa karibu wa Yesu, ambao nyumbani mwao Yesu alikuwa akipumzika mara kwa mara. Lazaro alifufuliwa na Yesu kutoka kwa wafu, muujiza mkubwa uliotangulia mateso ya Yesu mwenyewe."
+      "wasifu": "Marta, Maria na Lazaro walikuwa ndugu watatu wa Bethania waliokuwa marafiki wa karibu wa Yesu, ambao nyumbani mwao Yesu alikuwa akipumzika mara kwa mara. Lazaro alifufuliwa na Yesu kutoka kwa wafu, muujiza mkubwa uliotangulia mateso ya Yesu mwenyewe.",
+      "common_key": "watakatifu_wanaume_na_wanawake"
     },
     {
       "tarehe": "Julai 31",
       "jina": "Ignasi wa Loyola, padre",
       "daraja": "Kumbukumbu",
       "rangi": "nyeupe",
-      "wasifu": "Ignasi wa Loyola (1491-1556) alikuwa askari Mhispania aliyegeuka baada ya kujeruhiwa vitani, na baadaye akaanzisha Shirika la Yesu (Wajesuiti) lililojitolea kwa elimu na uinjilishaji duniani kote. Kitabu chake 'Mazoezi ya Kiroho' bado kinatumika sana katika mafungo ya sala hadi leo."
+      "wasifu": "Ignasi wa Loyola (1491-1556) alikuwa askari Mhispania aliyegeuka baada ya kujeruhiwa vitani, na baadaye akaanzisha Shirika la Yesu (Wajesuiti) lililojitolea kwa elimu na uinjilishaji duniani kote. Kitabu chake 'Mazoezi ya Kiroho' bado kinatumika sana katika mafungo ya sala hadi leo.",
+      "common_key": "wachungaji"
     },
     {
       "tarehe": "Agosti 1",
       "jina": "Alfonsi Maria Liguori, askofu na mwalimu",
       "daraja": "Kumbukumbu",
       "rangi": "nyeupe",
-      "wasifu": "Alfonsi Maria Liguori (1696-1787) alikuwa askofu na mwanasheria aliyeacha taaluma ya sheria kuwa padre, akianzisha shirika la Waredemptoristi kwa ajili ya uinjilishaji wa watu maskini vijijini. Aliandika sana kuhusu theolojia ya maadili yenye msimamo wa wastani, ndiyo maana ametangazwa Mwalimu wa Kanisa na ni mlinzi wa mapadre wa kukiri."
+      "wasifu": "Alfonsi Maria Liguori (1696-1787) alikuwa askofu na mwanasheria aliyeacha taaluma ya sheria kuwa padre, akianzisha shirika la Waredemptoristi kwa ajili ya uinjilishaji wa watu maskini vijijini. Aliandika sana kuhusu theolojia ya maadili yenye msimamo wa wastani, ndiyo maana ametangazwa Mwalimu wa Kanisa na ni mlinzi wa mapadre wa kukiri.",
+      "common_key": "walimu_wa_kanisa"
     },
     {
       "tarehe": "Agosti 4",
       "jina": "Yohane Maria Vianney, padre",
       "daraja": "Kumbukumbu",
       "rangi": "nyeupe",
-      "wasifu": "Yohane Maria Vianney (1786-1859) alikuwa padre mchungaji wa kijiji kidogo cha Ars, Ufaransa, aliyejulikana duniani kote kwa saa nyingi alizotumia katika kiti cha kukiri akiwahudumia maelfu ya mahujaji. Ni mlinzi wa mapadre wa parokia kwa sababu ya bidii yake ya kichungaji na maisha ya unyenyekevu."
+      "wasifu": "Yohane Maria Vianney (1786-1859) alikuwa padre mchungaji wa kijiji kidogo cha Ars, Ufaransa, aliyejulikana duniani kote kwa saa nyingi alizotumia katika kiti cha kukiri akiwahudumia maelfu ya mahujaji. Ni mlinzi wa mapadre wa parokia kwa sababu ya bidii yake ya kichungaji na maisha ya unyenyekevu.",
+      "common_key": "wachungaji"
     },
     {
       "tarehe": "Agosti 8",
       "jina": "Dominiko, padre",
       "daraja": "Kumbukumbu",
       "rangi": "nyeupe",
-      "wasifu": "Dominiko wa Guzman (1170-1221) alianzisha Shirika la Wahubiri (Wadominika) kwa lengo la kuhubiri na kufundisha imani sahihi dhidi ya uzushi wa Wakathari kusini mwa Ufaransa. Msisitizo wake juu ya masomo na kuhubiri uliifanya shirika lake kutoa wanateolojia wakubwa kama Tomaso wa Akwino."
+      "wasifu": "Dominiko wa Guzman (1170-1221) alianzisha Shirika la Wahubiri (Wadominika) kwa lengo la kuhubiri na kufundisha imani sahihi dhidi ya uzushi wa Wakathari kusini mwa Ufaransa. Msisitizo wake juu ya masomo na kuhubiri uliifanya shirika lake kutoa wanateolojia wakubwa kama Tomaso wa Akwino.",
+      "common_key": "wachungaji"
     },
     {
       "tarehe": "Agosti 10",
       "jina": "Lawrenzi, shemasi na shahidi",
       "daraja": "Sikukuu",
       "rangi": "nyekundu",
-      "wasifu": "Lawrenzi alikuwa shemasi wa Kanisa la Roma aliyeuawa shahidi mwaka 258 wakati wa mateso ya Mfalme Valerian, akiwa amewajibika kwa hazina za Kanisa alizowagawia maskini badala ya kuzikabidhi kwa serikali. Mapokeo yanasema aliuawa kwa kuchomwa juu ya kimiani, akisema kwa ucheshi 'nimeiva upande huu, nigeuzeni'."
+      "wasifu": "Lawrenzi alikuwa shemasi wa Kanisa la Roma aliyeuawa shahidi mwaka 258 wakati wa mateso ya Mfalme Valerian, akiwa amewajibika kwa hazina za Kanisa alizowagawia maskini badala ya kuzikabidhi kwa serikali. Mapokeo yanasema aliuawa kwa kuchomwa juu ya kimiani, akisema kwa ucheshi 'nimeiva upande huu, nigeuzeni'.",
+      "common_key": "mashahidi"
     },
     {
       "tarehe": "Agosti 11",
       "jina": "Klara wa Asizi, bikira",
       "daraja": "Kumbukumbu",
       "rangi": "nyeupe",
-      "wasifu": "Klara wa Asizi (1194-1253) alifuata nyayo za Fransisko wa Asizi akiacha utajiri wake ili kuanzisha shirika la watawa wa kike (Waklara Maskini) lililoishi kwa unyenyekevu na umaskini mkubwa. Anaheshimiwa kama mlinzi wa televisheni kwa sababu, katika uzee wake mgonjwa, aliweza 'kuona' na kusikia Misa iliyokuwa ikiendelea mbali naye."
+      "wasifu": "Klara wa Asizi (1194-1253) alifuata nyayo za Fransisko wa Asizi akiacha utajiri wake ili kuanzisha shirika la watawa wa kike (Waklara Maskini) lililoishi kwa unyenyekevu na umaskini mkubwa. Anaheshimiwa kama mlinzi wa televisheni kwa sababu, katika uzee wake mgonjwa, aliweza 'kuona' na kusikia Misa iliyokuwa ikiendelea mbali naye.",
+      "common_key": "mabikira"
     },
     {
       "tarehe": "Agosti 14",
       "jina": "Maksimiliano Maria Kolbe, padre na shahidi",
       "daraja": "Kumbukumbu",
       "rangi": "nyekundu",
-      "wasifu": "Maksimiliano Kolbe (1894-1941) alikuwa padre Mfransisko Mpolandi aliyejitolea kufa badala ya baba wa familia mwenzake katika kambi ya mateso ya Auschwitz wakati wa Vita Kuu ya Pili ya Dunia. Kitendo hicho cha upendo wa kujitoa kimemfanya kuwa ishara kubwa ya thamani ya maisha ya binadamu katikati ya ukatili."
+      "wasifu": "Maksimiliano Kolbe (1894-1941) alikuwa padre Mfransisko Mpolandi aliyejitolea kufa badala ya baba wa familia mwenzake katika kambi ya mateso ya Auschwitz wakati wa Vita Kuu ya Pili ya Dunia. Kitendo hicho cha upendo wa kujitoa kimemfanya kuwa ishara kubwa ya thamani ya maisha ya binadamu katikati ya ukatili.",
+      "common_key": "mashahidi"
     },
     {
       "tarehe": "Agosti 20",
       "jina": "Bernardo wa Clairvaux, mtawa na mwalimu",
       "daraja": "Kumbukumbu",
       "rangi": "nyeupe",
-      "wasifu": "Bernardo wa Clairvaux (1090-1153) alikuwa mtawa Mfaransa aliyeongoza uamsho mkubwa wa maisha ya kimonaki ya Kisiterisia, akianzisha nyumba nyingi za watawa kote Ulaya. Mahubiri yake ya ushairi kuhusu upendo wa Kiungu na uchaji kwa Bikira Maria yaliathiri sana theolojia ya kiroho ya Zama za Kati."
+      "wasifu": "Bernardo wa Clairvaux (1090-1153) alikuwa mtawa Mfaransa aliyeongoza uamsho mkubwa wa maisha ya kimonaki ya Kisiterisia, akianzisha nyumba nyingi za watawa kote Ulaya. Mahubiri yake ya ushairi kuhusu upendo wa Kiungu na uchaji kwa Bikira Maria yaliathiri sana theolojia ya kiroho ya Zama za Kati.",
+      "common_key": "walimu_wa_kanisa"
     },
     {
       "tarehe": "Agosti 21",
       "jina": "Pio wa Kumi, papa",
       "daraja": "Kumbukumbu",
       "rangi": "nyeupe",
-      "wasifu": "Papa Pio wa Kumi (1835-1914) alijulikana kwa mageuzi yake katika liturujia na sheria za Kanisa, hasa kwa kuhimiza waumini wapokee Komunyo Takatifu mara kwa mara na hata watoto wadogo baada ya kufikia umri wa fahamu. Msimamo wake dhidi ya harakati za kisasa (Modernism) uliweka mwelekeo wa kithiolojia wa Kanisa mwanzoni mwa karne ya ishirini."
+      "wasifu": "Papa Pio wa Kumi (1835-1914) alijulikana kwa mageuzi yake katika liturujia na sheria za Kanisa, hasa kwa kuhimiza waumini wapokee Komunyo Takatifu mara kwa mara na hata watoto wadogo baada ya kufikia umri wa fahamu. Msimamo wake dhidi ya harakati za kisasa (Modernism) uliweka mwelekeo wa kithiolojia wa Kanisa mwanzoni mwa karne ya ishirini.",
+      "common_key": "wachungaji"
+    },
+    {
+      "tarehe": "Agosti 23",
+      "jina": "Roza wa Lima, bikira",
+      "daraja": "Kumbukumbu ya Hiari",
+      "rangi": "nyeupe",
+      "common_key": "mabikira",
+      "wasifu": "Roza wa Lima (1586-1617) alikuwa mtakatifu wa kwanza kutangazwa kutoka Bara la Amerika. Akiwa mwanachama wa chama cha tatu cha Dominiko huko Peru, alijulikana kwa sala ya kina na huduma kwa maskini."
     },
     {
       "tarehe": "Agosti 24",
       "jina": "Bartholomayo, mtume",
       "daraja": "Sikukuu",
       "rangi": "nyekundu",
-      "wasifu": "Bartholomayo Mtume mara nyingi anahusishwa na Nathanaeli aliyetajwa katika Injili ya Yohane, ambaye Yesu alimsifu kama 'Mwisraeli asiye na hila'. Mapokeo yanasema alihubiri Injili hadi Armenia na India, na aliuawa shahidi kwa kuchunwa ngozi."
+      "wasifu": "Bartholomayo Mtume mara nyingi anahusishwa na Nathanaeli aliyetajwa katika Injili ya Yohane, ambaye Yesu alimsifu kama 'Mwisraeli asiye na hila'. Mapokeo yanasema alihubiri Injili hadi Armenia na India, na aliuawa shahidi kwa kuchunwa ngozi.",
+      "common_key": "mitume_na_wainjilisti"
     },
     {
       "tarehe": "Agosti 27",
       "jina": "Monika",
       "daraja": "Kumbukumbu",
       "rangi": "nyeupe",
-      "wasifu": "Monika (322-387) alikuwa mama Mkristo wa Afrika Kaskazini aliyeomba kwa miaka mingi kwa machozi mwanawe Agostino aongoke, sala zilizojibiwa hatimaye kwa ubatizo wake mjini Milano. Ni mfano na mlinzi wa akina mama wanaoombea watoto wao waliopotea."
+      "wasifu": "Monika (322-387) alikuwa mama Mkristo wa Afrika Kaskazini aliyeomba kwa miaka mingi kwa machozi mwanawe Agostino aongoke, sala zilizojibiwa hatimaye kwa ubatizo wake mjini Milano. Ni mfano na mlinzi wa akina mama wanaoombea watoto wao waliopotea.",
+      "common_key": "watakatifu_wanaume_na_wanawake"
     },
     {
       "tarehe": "Agosti 28",
       "jina": "Agostino, askofu na mwalimu",
       "daraja": "Kumbukumbu",
       "rangi": "nyeupe",
-      "wasifu": "Agostino wa Hippo (354-430), mwana wa Monika, alikuwa mmoja wa waandishi wakubwa zaidi wa Kanisa, akiacha maisha ya dhambi kuongoka Ukristo na kuandika kazi kama 'Maungamo' na 'Mji wa Mungu'. Mafundisho yake juu ya neema na dhambi ya asili yameathiri theolojia ya Magharibi kwa karne nyingi."
+      "wasifu": "Agostino wa Hippo (354-430), mwana wa Monika, alikuwa mmoja wa waandishi wakubwa zaidi wa Kanisa, akiacha maisha ya dhambi kuongoka Ukristo na kuandika kazi kama 'Maungamo' na 'Mji wa Mungu'. Mafundisho yake juu ya neema na dhambi ya asili yameathiri theolojia ya Magharibi kwa karne nyingi.",
+      "common_key": "walimu_wa_kanisa"
     },
     {
       "tarehe": "Agosti 29",
       "jina": "Kukatwa kichwa kwa Yohane Mbatizaji",
       "daraja": "Kumbukumbu",
       "rangi": "nyekundu",
-      "wasifu": "Kumbukumbu hii inaadhimisha kifo cha Yohane Mbatizaji, aliyekatwa kichwa kwa amri ya Mfalme Herode Antipa baada ya kumkemea kwa kuoa mke wa kaka yake, kama inavyosimuliwa katika Injili. Ni mfano wa unabii uliolipiza gharama kwa ujasiri wa kusema ukweli."
+      "wasifu": "Kumbukumbu hii inaadhimisha kifo cha Yohane Mbatizaji, aliyekatwa kichwa kwa amri ya Mfalme Herode Antipa baada ya kumkemea kwa kuoa mke wa kaka yake, kama inavyosimuliwa katika Injili. Ni mfano wa unabii uliolipiza gharama kwa ujasiri wa kusema ukweli.",
+      "common_key": "mashahidi"
     },
     {
       "tarehe": "Septemba 3",
       "jina": "Gregori Mkuu, papa na mwalimu",
       "daraja": "Kumbukumbu",
       "rangi": "nyeupe",
-      "wasifu": "Papa Gregori Mkuu (540-604) aliongoza Kanisa wakati wa machafuko makubwa Ulaya, akipanga huduma kwa maskini, akitunga sheria za liturujia, na kutuma wamisionari (akiwemo Augustino wa Canterbury) kuhubiri Uingereza. Wimbo wa Kigregoriano unabeba jina lake kwa kuunganishwa kwake kwa nyimbo za liturujia."
+      "wasifu": "Papa Gregori Mkuu (540-604) aliongoza Kanisa wakati wa machafuko makubwa Ulaya, akipanga huduma kwa maskini, akitunga sheria za liturujia, na kutuma wamisionari (akiwemo Augustino wa Canterbury) kuhubiri Uingereza. Wimbo wa Kigregoriano unabeba jina lake kwa kuunganishwa kwake kwa nyimbo za liturujia.",
+      "common_key": "walimu_wa_kanisa"
     },
     {
       "tarehe": "Septemba 8",
       "jina": "Kuzaliwa kwa Bikira Maria",
       "daraja": "Sikukuu",
       "rangi": "nyeupe",
-      "wasifu": "Sikukuu hii inaadhimisha kuzaliwa kwa Bikira Maria, tukio lisilotajwa katika Biblia lakini linalotokana na mapokeo ya kale ya Kanisa yaliyoandikwa katika Protoevanjelio ya Yakobo. Ni moja ya sikukuu chache za Kanisa zinazoadhimisha siku ya kuzaliwa badala ya siku ya kifo."
+      "wasifu": "Sikukuu hii inaadhimisha kuzaliwa kwa Bikira Maria, tukio lisilotajwa katika Biblia lakini linalotokana na mapokeo ya kale ya Kanisa yaliyoandikwa katika Protoevanjelio ya Yakobo. Ni moja ya sikukuu chache za Kanisa zinazoadhimisha siku ya kuzaliwa badala ya siku ya kifo.",
+      "common_key": "bikira_maria"
     },
     {
       "tarehe": "Septemba 13",
       "jina": "Yohane Krisostomu, askofu na mwalimu",
       "daraja": "Kumbukumbu",
       "rangi": "nyeupe",
-      "wasifu": "Yohane Krisostomu (349-407) alikuwa askofu wa Konstantinopoli aliyepewa jina 'Krisostomu' (mdomo wa dhahabu) kwa sababu ya ufasaha wake wa kipekee wa mahubiri. Ukali wake wa kukemea maisha ya anasa ya wakuu wa mji ulimfanya afukuzwe uhamishoni mara mbili, ambapo alifariki."
+      "wasifu": "Yohane Krisostomu (349-407) alikuwa askofu wa Konstantinopoli aliyepewa jina 'Krisostomu' (mdomo wa dhahabu) kwa sababu ya ufasaha wake wa kipekee wa mahubiri. Ukali wake wa kukemea maisha ya anasa ya wakuu wa mji ulimfanya afukuzwe uhamishoni mara mbili, ambapo alifariki.",
+      "common_key": "walimu_wa_kanisa"
     },
     {
       "tarehe": "Septemba 15",
       "jina": "Bikira Maria Mwenye Huzuni",
       "daraja": "Kumbukumbu",
       "rangi": "nyeupe",
-      "wasifu": "Kumbukumbu hii inaadhimisha huzuni ya Bikira Maria aliyoipata kwa kushuhudia mateso na kifo cha mwanawe Yesu msalabani, kama Simeoni alivyotabiri 'upanga utapenya nafsi yako mwenyewe'. Inaadhimishwa siku moja baada ya Sikukuu ya Kuinuliwa kwa Msalaba, ikionyesha uhusiano wa karibu kati ya mateso ya Mama na ya Mwana."
+      "wasifu": "Kumbukumbu hii inaadhimisha huzuni ya Bikira Maria aliyoipata kwa kushuhudia mateso na kifo cha mwanawe Yesu msalabani, kama Simeoni alivyotabiri 'upanga utapenya nafsi yako mwenyewe'. Inaadhimishwa siku moja baada ya Sikukuu ya Kuinuliwa kwa Msalaba, ikionyesha uhusiano wa karibu kati ya mateso ya Mama na ya Mwana.",
+      "common_key": "bikira_maria"
     },
     {
       "tarehe": "Septemba 16",
       "jina": "Kornelio, papa, na Kipriano, askofu, mashahidi",
       "daraja": "Kumbukumbu",
       "rangi": "nyekundu",
-      "wasifu": "Kornelio, papa (aliyeongoza 251-253), na Kipriano, askofu wa Karthago, walikuwa marafiki na washirikiana wa karibu waliopambana pamoja na mgawanyiko wa Kanisa uliosababishwa na mateso ya Decius. Wote wawili waliuawa shahidi, Kornelio uhamishoni na Kipriano kwa kukatwa kichwa."
+      "wasifu": "Kornelio, papa (aliyeongoza 251-253), na Kipriano, askofu wa Karthago, walikuwa marafiki na washirikiana wa karibu waliopambana pamoja na mgawanyiko wa Kanisa uliosababishwa na mateso ya Decius. Wote wawili waliuawa shahidi, Kornelio uhamishoni na Kipriano kwa kukatwa kichwa.",
+      "common_key": "mashahidi"
     },
     {
       "tarehe": "Septemba 20",
       "jina": "Andrea Kim Taegon, Paulo Chong Hasang na wenzao, mashahidi wa Korea",
       "daraja": "Kumbukumbu",
       "rangi": "nyekundu",
-      "wasifu": "Andrea Kim Taegon, padre wa kwanza mzawa wa Korea, na Paulo Chong Hasang, pamoja na wenzao mia moja na tatu, waliuawa shahidi kati ya miaka 1839 na 1867 wakati wa mateso makali dhidi ya Wakristo nchini Korea. Wanaheshimika kama msingi wa Kanisa Katoliki la Korea lililokuwa limeanzishwa na walei wenyewe kabla ya wamisionari kufika."
+      "wasifu": "Andrea Kim Taegon, padre wa kwanza mzawa wa Korea, na Paulo Chong Hasang, pamoja na wenzao mia moja na tatu, waliuawa shahidi kati ya miaka 1839 na 1867 wakati wa mateso makali dhidi ya Wakristo nchini Korea. Wanaheshimika kama msingi wa Kanisa Katoliki la Korea lililokuwa limeanzishwa na walei wenyewe kabla ya wamisionari kufika.",
+      "common_key": "mashahidi"
     },
     {
       "tarehe": "Septemba 21",
       "jina": "Mathayo, mtume na mwinjilisti",
       "daraja": "Sikukuu",
       "rangi": "nyekundu",
-      "wasifu": "Mathayo alikuwa mtoza ushuru wa Kiyahudi aliyeitwa moja kwa moja na Yesu kutoka mezani mwa kazi yake ya kudharauliwa, kama inavyosimuliwa katika Injili yake mwenyewe. Injili aliyoiandika inasisitiza sana utimizo wa unabii wa Agano la Kale katika maisha ya Yesu."
+      "wasifu": "Mathayo alikuwa mtoza ushuru wa Kiyahudi aliyeitwa moja kwa moja na Yesu kutoka mezani mwa kazi yake ya kudharauliwa, kama inavyosimuliwa katika Injili yake mwenyewe. Injili aliyoiandika inasisitiza sana utimizo wa unabii wa Agano la Kale katika maisha ya Yesu.",
+      "common_key": "mitume_na_wainjilisti"
+    },
+    {
+      "tarehe": "Septemba 23",
+      "jina": "Pio wa Pietrelcina (Padre Pio), padre",
+      "daraja": "Kumbukumbu",
+      "rangi": "nyeupe",
+      "common_key": "wachungaji",
+      "wasifu": "Padre Pio (1887-1968) alikuwa mtawa wa Kapuchini nchini Italia aliyejulikana kwa huduma yake isiyochoka ya sakramenti ya Kitubio, upendo kwa maskini, na kubeba madonda matakatifu ya Kristo."
     },
     {
       "tarehe": "Septemba 27",
       "jina": "Vinsenti wa Paulo, padre",
       "daraja": "Kumbukumbu",
       "rangi": "nyeupe",
-      "wasifu": "Vinsenti wa Paulo (1581-1660) alikuwa padre Mfaransa aliyejitolea maisha yake yote kwa maskini, wafungwa, na watumwa wa mashua, akianzisha mashirika mawili: Wamisionari (Wavinsenti) na Mabinti wa Upendo. Anaheshimiwa kama baba wa kazi za kijamii za kisasa za Kanisa Katoliki."
+      "wasifu": "Vinsenti wa Paulo (1581-1660) alikuwa padre Mfaransa aliyejitolea maisha yake yote kwa maskini, wafungwa, na watumwa wa mashua, akianzisha mashirika mawili: Wamisionari (Wavinsenti) na Mabinti wa Upendo. Anaheshimiwa kama baba wa kazi za kijamii za kisasa za Kanisa Katoliki.",
+      "common_key": "wachungaji"
     },
     {
       "tarehe": "Septemba 29",
       "jina": "Malaika wakuu Mikaeli, Gabrieli na Raphaeli",
       "daraja": "Sikukuu",
       "rangi": "nyeupe",
-      "wasifu": "Malaika wakuu watatu wanaotajwa kwa majina katika Maandiko Matakatifu: Mikaeli (kiongozi wa majeshi ya mbinguni dhidi ya shetani), Gabrieli (aliyemtangazia Maria kuzaliwa kwa Yesu), na Raphaeli (aliyemwongoza Tobiya katika Kitabu cha Tobiti). Wanaadhimishwa pamoja kama wajumbe na walinzi wakuu wa Mungu."
+      "wasifu": "Malaika wakuu watatu wanaotajwa kwa majina katika Maandiko Matakatifu: Mikaeli (kiongozi wa majeshi ya mbinguni dhidi ya shetani), Gabrieli (aliyemtangazia Maria kuzaliwa kwa Yesu), na Raphaeli (aliyemwongoza Tobiya katika Kitabu cha Tobiti). Wanaadhimishwa pamoja kama wajumbe na walinzi wakuu wa Mungu.",
+      "common_key": "malaika"
     },
     {
       "tarehe": "Septemba 30",
       "jina": "Jeromu, padre na mwalimu",
       "daraja": "Kumbukumbu",
       "rangi": "nyeupe",
-      "wasifu": "Jeromu (347-420) alikuwa mwanachuoni mkubwa aliyetafsiri Biblia nzima kutoka Kiebrania na Kigiriki kwenda Kilatini, tafsiri iliyojulikana kama 'Vulgate' na kutumika kanisani kwa zaidi ya miaka elfu moja. Alisema maneno maarufu: 'Kutokujua Maandiko ni kutokumjua Kristo'."
+      "wasifu": "Jeromu (347-420) alikuwa mwanachuoni mkubwa aliyetafsiri Biblia nzima kutoka Kiebrania na Kigiriki kwenda Kilatini, tafsiri iliyojulikana kama 'Vulgate' na kutumika kanisani kwa zaidi ya miaka elfu moja. Alisema maneno maarufu: 'Kutokujua Maandiko ni kutokumjua Kristo'.",
+      "common_key": "walimu_wa_kanisa"
     },
     {
       "tarehe": "Oktoba 1",
       "jina": "Teresa wa Mtoto Yesu, bikira na mwalimu",
       "daraja": "Kumbukumbu",
       "rangi": "nyeupe",
-      "wasifu": "Teresa wa Mtoto Yesu (Teresa wa Lisieux, 1873-1897) alikuwa mtawa Mfaransa aliyefariki akiwa na miaka ishirini na minne tu, lakini aliacha 'Njia Ndogo' ya utakatifu kwa vitendo vidogo vya upendo katika maisha ya kila siku. Ametangazwa Mwalimu wa Kanisa licha ya kutokuwa mwanateolojia wa kitaaluma, na ni mlinzi wa wamisionari."
+      "wasifu": "Teresa wa Mtoto Yesu (Teresa wa Lisieux, 1873-1897) alikuwa mtawa Mfaransa aliyefariki akiwa na miaka ishirini na minne tu, lakini aliacha 'Njia Ndogo' ya utakatifu kwa vitendo vidogo vya upendo katika maisha ya kila siku. Ametangazwa Mwalimu wa Kanisa licha ya kutokuwa mwanateolojia wa kitaaluma, na ni mlinzi wa wamisionari.",
+      "common_key": "walimu_wa_kanisa"
     },
     {
       "tarehe": "Oktoba 2",
       "jina": "Malaika Walinzi",
       "daraja": "Kumbukumbu",
       "rangi": "nyeupe",
-      "wasifu": "Kumbukumbu hii inaheshimu malaika walinzi ambao, kwa mujibu wa mafundisho ya Kanisa, Mungu amewapa kila mtu kama walinzi wa kiroho tangu kuzaliwa hadi kifo. Yesu mwenyewe alitaja malaika hawa akisema 'malaika wao daima wanaliona uso wa Baba yangu aliye mbinguni'."
+      "wasifu": "Kumbukumbu hii inaheshimu malaika walinzi ambao, kwa mujibu wa mafundisho ya Kanisa, Mungu amewapa kila mtu kama walinzi wa kiroho tangu kuzaliwa hadi kifo. Yesu mwenyewe alitaja malaika hawa akisema 'malaika wao daima wanaliona uso wa Baba yangu aliye mbinguni'.",
+      "common_key": "malaika"
     },
     {
       "tarehe": "Oktoba 4",
       "jina": "Fransisko wa Asizi",
       "daraja": "Kumbukumbu",
       "rangi": "nyeupe",
-      "wasifu": "Fransisko wa Asizi (1181-1226) aliacha maisha ya utajiri wa kijana wa kibiashara ili kuishi umaskini kamili, akianzisha shirika la Wafransisko lililoenea haraka kote Ulaya. Anajulikana kwa upendo wake kwa maumbile na wanyama, na ni mlinzi wa mazingira na wanyama."
+      "wasifu": "Fransisko wa Asizi (1181-1226) aliacha maisha ya utajiri wa kijana wa kibiashara ili kuishi umaskini kamili, akianzisha shirika la Wafransisko lililoenea haraka kote Ulaya. Anajulikana kwa upendo wake kwa maumbile na wanyama, na ni mlinzi wa mazingira na wanyama.",
+      "common_key": "watakatifu_wanaume_na_wanawake"
     },
     {
       "tarehe": "Oktoba 7",
       "jina": "Bikira Maria wa Rozari",
       "daraja": "Kumbukumbu",
       "rangi": "nyeupe",
-      "wasifu": "Sikukuu hii ilianzishwa kushukuru ushindi wa jeshi la Kikristo dhidi ya jeshi la Kiothmani katika vita ya Lepanto mwaka 1571, ushindi ulioaminika kupatikana kwa maombezi ya Bikira Maria kupitia Rozari. Rozari ni sala inayotafakari matukio makuu ya maisha ya Yesu na Maria kupitia kurudia Salamu Maria."
+      "wasifu": "Sikukuu hii ilianzishwa kushukuru ushindi wa jeshi la Kikristo dhidi ya jeshi la Kiothmani katika vita ya Lepanto mwaka 1571, ushindi ulioaminika kupatikana kwa maombezi ya Bikira Maria kupitia Rozari. Rozari ni sala inayotafakari matukio makuu ya maisha ya Yesu na Maria kupitia kurudia Salamu Maria.",
+      "common_key": "bikira_maria"
     },
     {
       "tarehe": "Oktoba 15",
       "jina": "Teresa wa Yesu (wa Avila), bikira na mwalimu",
       "daraja": "Kumbukumbu",
       "rangi": "nyeupe",
-      "wasifu": "Teresa wa Avila (1515-1582) alikuwa mtawa Mhispania aliyefanya mageuzi makubwa katika shirika la Wakarmeli, akirudisha msisitizo wa sala ya ndani na umaskini mkali. Maandishi yake ya fumbo kuhusu safari ya nafsi kumwelekea Mungu yalimfanya awe mwanamke wa kwanza kutangazwa Mwalimu wa Kanisa."
+      "wasifu": "Teresa wa Avila (1515-1582) alikuwa mtawa Mhispania aliyefanya mageuzi makubwa katika shirika la Wakarmeli, akirudisha msisitizo wa sala ya ndani na umaskini mkali. Maandishi yake ya fumbo kuhusu safari ya nafsi kumwelekea Mungu yalimfanya awe mwanamke wa kwanza kutangazwa Mwalimu wa Kanisa.",
+      "common_key": "walimu_wa_kanisa"
     },
     {
       "tarehe": "Oktoba 17",
       "jina": "Ignasi wa Antiokia, askofu na shahidi",
       "daraja": "Kumbukumbu",
       "rangi": "nyekundu",
-      "wasifu": "Ignasi wa Antiokia (35-107) alikuwa askofu wa tatu wa Antiokia, mwanafunzi wa mitume, aliyeandika barua saba muhimu njiani kuelekea Roma alikokwenda kuuawa na simba katika uwanja wa michezo. Barua zake ni miongoni mwa nyaraka za kwanza kabisa za Kanisa zinazothibitisha imani ya Ekaristi na uongozi wa maaskofu."
+      "wasifu": "Ignasi wa Antiokia (35-107) alikuwa askofu wa tatu wa Antiokia, mwanafunzi wa mitume, aliyeandika barua saba muhimu njiani kuelekea Roma alikokwenda kuuawa na simba katika uwanja wa michezo. Barua zake ni miongoni mwa nyaraka za kwanza kabisa za Kanisa zinazothibitisha imani ya Ekaristi na uongozi wa maaskofu.",
+      "common_key": "mashahidi"
     },
     {
       "tarehe": "Oktoba 18",
       "jina": "Luka Mwinjilisti",
       "daraja": "Sikukuu",
       "rangi": "nyekundu",
-      "wasifu": "Luka Mwinjilisti alikuwa daktari na msafiri mwenzake Paulo Mtume, mwandishi wa Injili ya tatu na Kitabu cha Matendo ya Mitume. Injili yake inasisitiza huruma ya Mungu kwa maskini, wanawake, na watu waliotengwa na jamii."
+      "wasifu": "Luka Mwinjilisti alikuwa daktari na msafiri mwenzake Paulo Mtume, mwandishi wa Injili ya tatu na Kitabu cha Matendo ya Mitume. Injili yake inasisitiza huruma ya Mungu kwa maskini, wanawake, na watu waliotengwa na jamii.",
+      "common_key": "mitume_na_wainjilisti"
+    },
+    {
+      "tarehe": "Oktoba 22",
+      "jina": "Yohane Paulo II, papa",
+      "daraja": "Kumbukumbu ya Hiari",
+      "rangi": "nyeupe",
+      "common_key": "wachungaji",
+      "wasifu": "Karol Wojtyla (1920-2005) alihudumu kama Papa wa kwanza kutoka Poland kwa miaka 26, akisafiri ulimwengu mzima kuhubiri Injili, kutetea hadhi ya mwanadamu, na kuongoza Kanisa kuingia milenia ya tatu."
     },
     {
       "tarehe": "Oktoba 28",
       "jina": "Simoni na Yuda Tadeo, mitume",
       "daraja": "Sikukuu",
       "rangi": "nyekundu",
-      "wasifu": "Simoni Mzalendo na Yuda Tadeo walikuwa miongoni mwa mitume kumi na wawili; Yuda Tadeo anaheshimiwa sana kama mlinzi wa mambo yasiyowezekana kutokana na uaminifu wake katika hali ngumu. Mapokeo yanasema wote wawili walihubiri Injili pamoja hadi Uajemi ambako waliuawa shahidi."
+      "wasifu": "Simoni Mzalendo na Yuda Tadeo walikuwa miongoni mwa mitume kumi na wawili; Yuda Tadeo anaheshimiwa sana kama mlinzi wa mambo yasiyowezekana kutokana na uaminifu wake katika hali ngumu. Mapokeo yanasema wote wawili walihubiri Injili pamoja hadi Uajemi ambako waliuawa shahidi.",
+      "common_key": "mitume_na_wainjilisti"
+    },
+    {
+      "tarehe": "Novemba 3",
+      "jina": "Martini de Porres, mtawa",
+      "daraja": "Kumbukumbu ya Hiari",
+      "rangi": "nyeupe",
+      "common_key": "watakatifu_wanaume_na_wanawake",
+      "wasifu": "Martini de Porres (1579-1639) alikuwa mtawa wa Dominiko huko Lima, Peru, aliyeishi kwa unyenyekevu mkubwa akiwahudumia wagonjwa, maskini, na waliotengwa bila ubaguzi."
     },
     {
       "tarehe": "Novemba 4",
       "jina": "Karoli Borromeo, askofu",
       "daraja": "Kumbukumbu",
       "rangi": "nyeupe",
-      "wasifu": "Karoli Borromeo (1538-1584) alikuwa askofu mkuu wa Milano aliyeongoza mageuzi makubwa ya Kanisa baada ya Mtaguso wa Trento, akijenga seminari na kuboresha maisha ya kiroho ya mapadre wake. Alijulikana kwa ujasiri wake wa kubaki mjini kuwahudumia wagonjwa wakati wa tauni mbaya ya mwaka 1576."
+      "wasifu": "Karoli Borromeo (1538-1584) alikuwa askofu mkuu wa Milano aliyeongoza mageuzi makubwa ya Kanisa baada ya Mtaguso wa Trento, akijenga seminari na kuboresha maisha ya kiroho ya mapadre wake. Alijulikana kwa ujasiri wake wa kubaki mjini kuwahudumia wagonjwa wakati wa tauni mbaya ya mwaka 1576.",
+      "common_key": "wachungaji"
     },
     {
       "tarehe": "Novemba 10",
       "jina": "Leo Mkuu, papa na mwalimu",
       "daraja": "Kumbukumbu",
       "rangi": "nyeupe",
-      "wasifu": "Papa Leo Mkuu (400-461) alilinda mafundisho sahihi kuhusu Kristo (Mungu kamili na binadamu kamili) katika Mtaguso wa Kalcedonia, na kwa ujasiri alikutana na Atila Mhuni akimshawishi asiishambulie Roma. Barua yake ya kithiolojia ('Tome ya Leo') ilikubaliwa na mtaguso kama fundisho rasmi."
+      "wasifu": "Papa Leo Mkuu (400-461) alilinda mafundisho sahihi kuhusu Kristo (Mungu kamili na binadamu kamili) katika Mtaguso wa Kalcedonia, na kwa ujasiri alikutana na Atila Mhuni akimshawishi asiishambulie Roma. Barua yake ya kithiolojia ('Tome ya Leo') ilikubaliwa na mtaguso kama fundisho rasmi.",
+      "common_key": "walimu_wa_kanisa"
     },
     {
       "tarehe": "Novemba 11",
       "jina": "Martini wa Tours, askofu",
       "daraja": "Kumbukumbu",
       "rangi": "nyeupe",
-      "wasifu": "Martini wa Tours (316-397) alikuwa askari Mrumi aliyegawanya joho lake nusu kwa nusu kumpa maskini aliyekuwa akiganda na baridi, tukio lililomvuta zaidi imani ya Kikristo hadi akawa askofu. Ni mmoja wa watakatifu wa kwanza wasio mashahidi kuheshimiwa sana Ulaya nzima."
+      "wasifu": "Martini wa Tours (316-397) alikuwa askari Mrumi aliyegawanya joho lake nusu kwa nusu kumpa maskini aliyekuwa akiganda na baridi, tukio lililomvuta zaidi imani ya Kikristo hadi akawa askofu. Ni mmoja wa watakatifu wa kwanza wasio mashahidi kuheshimiwa sana Ulaya nzima.",
+      "common_key": "wachungaji"
     },
     {
       "tarehe": "Novemba 12",
       "jina": "Yosafati, askofu na shahidi",
       "daraja": "Kumbukumbu",
       "rangi": "nyekundu",
-      "wasifu": "Yosafati Kuntsevych (1580-1623) alikuwa askofu mkuu wa Ki-Byzantine (Ruthenian) wa Polotsk aliyejitahidi sana kuunganisha Kanisa la Mashariki na Roma huku akihifadhi taratibu za Kibyzantine. Aliuawa kwa shoka na umati uliopinga umoja huo, na anaheshimiwa kama shahidi wa umoja wa Kanisa."
+      "wasifu": "Yosafati Kuntsevych (1580-1623) alikuwa askofu mkuu wa Ki-Byzantine (Ruthenian) wa Polotsk aliyejitahidi sana kuunganisha Kanisa la Mashariki na Roma huku akihifadhi taratibu za Kibyzantine. Aliuawa kwa shoka na umati uliopinga umoja huo, na anaheshimiwa kama shahidi wa umoja wa Kanisa.",
+      "common_key": "mashahidi"
     },
     {
       "tarehe": "Novemba 17",
       "jina": "Elizabeti wa Hungaria",
       "daraja": "Kumbukumbu",
       "rangi": "nyeupe",
-      "wasifu": "Elizabeti wa Hungaria (1207-1231) alikuwa binti mfalme aliyeolewa akiwa na miaka kumi na minne, na baada ya mumewe kufariki aliacha maisha ya kifahari ili kuwahudumia maskini na wagonjwa, akijenga hospitali kwa mali yake mwenyewe. Alifariki akiwa na miaka ishirini na minne tu, akiwa tayari amejulikana kwa upendo wake mkubwa kwa maskini."
+      "wasifu": "Elizabeti wa Hungaria (1207-1231) alikuwa binti mfalme aliyeolewa akiwa na miaka kumi na minne, na baada ya mumewe kufariki aliacha maisha ya kifahari ili kuwahudumia maskini na wagonjwa, akijenga hospitali kwa mali yake mwenyewe. Alifariki akiwa na miaka ishirini na minne tu, akiwa tayari amejulikana kwa upendo wake mkubwa kwa maskini.",
+      "common_key": "watakatifu_wanaume_na_wanawake"
     },
     {
       "tarehe": "Novemba 21",
       "jina": "Kutolewa kwa Bikira Maria Hekaluni",
       "daraja": "Kumbukumbu",
       "rangi": "nyeupe",
-      "wasifu": "Sikukuu hii inatokana na mapokeo yasiyo ya kibiblia yanayosema kuwa wazazi wa Bikira Maria walimtoa hekaluni akiwa mtoto mdogo kumweka wakfu kwa utumishi wa Mungu, kama ilivyokuwa desturi kwa baadhi ya familia za Kiyahudi. Ni ishara ya kujitoa kikamilifu kwa Maria kwa mapenzi ya Mungu tangu utoto."
+      "wasifu": "Sikukuu hii inatokana na mapokeo yasiyo ya kibiblia yanayosema kuwa wazazi wa Bikira Maria walimtoa hekaluni akiwa mtoto mdogo kumweka wakfu kwa utumishi wa Mungu, kama ilivyokuwa desturi kwa baadhi ya familia za Kiyahudi. Ni ishara ya kujitoa kikamilifu kwa Maria kwa mapenzi ya Mungu tangu utoto.",
+      "common_key": "bikira_maria"
     },
     {
       "tarehe": "Novemba 22",
       "jina": "Sesilia, bikira na shahidi",
       "daraja": "Kumbukumbu",
       "rangi": "nyekundu",
-      "wasifu": "Sesilia alikuwa msichana Mkristo wa Kirumi aliyeuawa shahidi karne ya tatu kwa kukataa kuabudu miungu ya kipagani, na mapokeo yanasema aliimba nyimbo za sifa moyoni wakati wa harusi yake ya kulazimishwa. Kwa sababu hiyo ni mlinzi wa wanamuziki na waimbaji wa Kanisa."
+      "wasifu": "Sesilia alikuwa msichana Mkristo wa Kirumi aliyeuawa shahidi karne ya tatu kwa kukataa kuabudu miungu ya kipagani, na mapokeo yanasema aliimba nyimbo za sifa moyoni wakati wa harusi yake ya kulazimishwa. Kwa sababu hiyo ni mlinzi wa wanamuziki na waimbaji wa Kanisa.",
+      "common_key": "mashahidi"
     },
     {
       "tarehe": "Novemba 24",
       "jina": "Andrea Dung-Lac na wenzake, mashahidi wa Vietnam",
       "daraja": "Kumbukumbu",
       "rangi": "nyekundu",
-      "wasifu": "Andrea Dung-Lac na wenzake mia moja na kumi na saba walikuwa Wakristo wa Vietnam (wamisionari na waumini wa kienyeji) waliouawa kati ya karne ya 17 na 19 wakati wa mateso makali dhidi ya Ukristo huko Vietnam. Ni ishara ya mizizi imara ya Kanisa la Vietnam iliyojengwa kwa damu ya mashahidi wengi."
+      "wasifu": "Andrea Dung-Lac na wenzake mia moja na kumi na saba walikuwa Wakristo wa Vietnam (wamisionari na waumini wa kienyeji) waliouawa kati ya karne ya 17 na 19 wakati wa mateso makali dhidi ya Ukristo huko Vietnam. Ni ishara ya mizizi imara ya Kanisa la Vietnam iliyojengwa kwa damu ya mashahidi wengi.",
+      "common_key": "mashahidi"
     },
     {
       "tarehe": "Novemba 30",
       "jina": "Andrea, mtume",
       "daraja": "Sikukuu",
       "rangi": "nyekundu",
-      "wasifu": "Andrea Mtume, kaka yake Simoni Petro, alikuwa mmoja wa wanafunzi wa kwanza wa Yohane Mbatizaji aliyemfuata Yesu na mara moja akamwita kaka yake pia. Mapokeo yanasema alihubiri Injili hadi Ugiriki na alisulubiwa kwenye msalaba wa umbo la 'X', unaojulikana leo kama 'Msalaba wa Mtakatifu Andrea'."
+      "wasifu": "Andrea Mtume, kaka yake Simoni Petro, alikuwa mmoja wa wanafunzi wa kwanza wa Yohane Mbatizaji aliyemfuata Yesu na mara moja akamwita kaka yake pia. Mapokeo yanasema alihubiri Injili hadi Ugiriki na alisulubiwa kwenye msalaba wa umbo la 'X', unaojulikana leo kama 'Msalaba wa Mtakatifu Andrea'.",
+      "common_key": "mitume_na_wainjilisti"
     },
     {
       "tarehe": "Desemba 3",
       "jina": "Fransisko Xavery, padre",
       "daraja": "Kumbukumbu",
       "rangi": "nyeupe",
-      "wasifu": "Fransisko Xavery (1506-1552) alikuwa mmoja wa waanzilishi wa Wajesuiti pamoja na Ignasi wa Loyola, na baadaye mmisionari mkubwa aliyesafiri India, Japani, na Asia ya Mashariki akibatiza maelfu. Anaheshimiwa kama mlinzi wa wamisionari kwa kazi yake kubwa ya uinjilishaji nje ya Ulaya."
+      "wasifu": "Fransisko Xavery (1506-1552) alikuwa mmoja wa waanzilishi wa Wajesuiti pamoja na Ignasi wa Loyola, na baadaye mmisionari mkubwa aliyesafiri India, Japani, na Asia ya Mashariki akibatiza maelfu. Anaheshimiwa kama mlinzi wa wamisionari kwa kazi yake kubwa ya uinjilishaji nje ya Ulaya.",
+      "common_key": "wachungaji"
+    },
+    {
+      "tarehe": "Desemba 6",
+      "jina": "Nikola, askofu",
+      "daraja": "Kumbukumbu ya Hiari",
+      "rangi": "nyeupe",
+      "common_key": "wachungaji",
+      "wasifu": "Nikola wa Myra (karne ya 4) alikuwa askofu aliyejulikana kwa ukarimu wake wa siri kwa maskini, watoto, na wasafiri wa baharini, na alihudhuria Mtaguso wa Nisea kutetea imani ya kweli."
     },
     {
       "tarehe": "Desemba 7",
       "jina": "Ambrosi, askofu na mwalimu",
       "daraja": "Kumbukumbu",
       "rangi": "nyeupe",
-      "wasifu": "Ambrosi (340-397) alikuwa gavana wa Kirumi aliyechaguliwa ghafla kuwa askofu wa Milano na umati wa watu ijapokuwa hakuwa hata amebatizwa bado. Alikuwa mfundishaji wa Agostino wa Hippo na mtunzi wa nyimbo nyingi za liturujia zinazotumika hadi leo."
+      "wasifu": "Ambrosi (340-397) alikuwa gavana wa Kirumi aliyechaguliwa ghafla kuwa askofu wa Milano na umati wa watu ijapokuwa hakuwa hata amebatizwa bado. Alikuwa mfundishaji wa Agostino wa Hippo na mtunzi wa nyimbo nyingi za liturujia zinazotumika hadi leo.",
+      "common_key": "walimu_wa_kanisa"
     },
     {
       "tarehe": "Desemba 12",
       "jina": "Bikira Maria wa Guadalupe",
       "daraja": "Kumbukumbu ya Hiari",
       "rangi": "nyeupe",
-      "wasifu": "Bikira Maria wa Guadalupe anaadhimishwa kukumbuka kutokea kwake kwa Juan Diego, mkulima Mhindi, karibu na Mexico City mwaka 1531, tukio lililosababisha uongofu mkubwa wa watu wa kienyeji kwa mamilioni. Ni mlinzi wa Amerika zote na sanamu yake ni mojawapo ya alama takatifu zinazoheshimiwa zaidi duniani."
+      "wasifu": "Bikira Maria wa Guadalupe anaadhimishwa kukumbuka kutokea kwake kwa Juan Diego, mkulima Mhindi, karibu na Mexico City mwaka 1531, tukio lililosababisha uongofu mkubwa wa watu wa kienyeji kwa mamilioni. Ni mlinzi wa Amerika zote na sanamu yake ni mojawapo ya alama takatifu zinazoheshimiwa zaidi duniani.",
+      "common_key": "bikira_maria"
     },
     {
       "tarehe": "Desemba 13",
       "jina": "Lusia, bikira na shahidi",
       "daraja": "Kumbukumbu",
       "rangi": "nyekundu",
-      "wasifu": "Lusia alikuwa bikira wa Sirakusa, Sisilia, aliyeuawa shahidi mwaka 304 wakati wa mateso ya Diokletiani baada ya kukataa kuolewa na kutoa mali yake kwa maskini. Jina lake linamaanisha 'nuru', ndiyo maana anaombwa sana na wale wenye matatizo ya macho."
+      "wasifu": "Lusia alikuwa bikira wa Sirakusa, Sisilia, aliyeuawa shahidi mwaka 304 wakati wa mateso ya Diokletiani baada ya kukataa kuolewa na kutoa mali yake kwa maskini. Jina lake linamaanisha 'nuru', ndiyo maana anaombwa sana na wale wenye matatizo ya macho.",
+      "common_key": "mashahidi"
     },
     {
       "tarehe": "Desemba 14",
       "jina": "Yohane wa Msalaba, padre na mwalimu",
       "daraja": "Kumbukumbu",
       "rangi": "nyeupe",
-      "wasifu": "Yohane wa Msalaba (1542-1591) alikuwa padre Mkarmeli na mshirika wa Teresa wa Avila katika mageuzi ya shirika lao, aliyeteswa na kufungwa na wenzake waliopinga mageuzi hayo. Katika gereza aliandika mashairi makubwa ya fumbo kama 'Usiku wa Giza wa Nafsi', yaliyomfanya kuwa Mwalimu wa Kanisa."
+      "wasifu": "Yohane wa Msalaba (1542-1591) alikuwa padre Mkarmeli na mshirika wa Teresa wa Avila katika mageuzi ya shirika lao, aliyeteswa na kufungwa na wenzake waliopinga mageuzi hayo. Katika gereza aliandika mashairi makubwa ya fumbo kama 'Usiku wa Giza wa Nafsi', yaliyomfanya kuwa Mwalimu wa Kanisa.",
+      "common_key": "walimu_wa_kanisa"
+    },
+    {
+      "tarehe": "Desemba 21",
+      "jina": "Petro Kanisio, padre na mwalimu",
+      "daraja": "Kumbukumbu ya Hiari",
+      "rangi": "nyeupe",
+      "common_key": "walimu_wa_kanisa",
+      "wasifu": "Petro Kanisio (1521-1597) alikuwa padre Mjesuiti kutoka Uholanzi aliyeandika katekisimu maarufu zilizoimarisha imani Katoliki kote Ujerumani na Ulaya ya Kati."
     }
   ],
   "prefasi_za_liturujia": [
@@ -6227,5 +6484,117 @@
       "daraja": "Kumbukumbu ya Hiari (Optional Memorial)",
       "maelezo": "Haibadilishi masomo ya Misa -- ni chaguo tu, mtakatifu anatajwa katika sala/mahubiri"
     }
-  ]
+  ],
+  "misa_za_kawaida_za_watakatifu": {
+    "mashahidi": {
+      "jina": "Misa ya Kawaida ya Mashahidi",
+      "maelezo": "Hutumiwa kwa kumbukumbu za mashahidi wa imani pale ambapo hakuna masomo yao maalum.",
+      "SOMO_LA_KWANZA": "2 Wakorintho 4:7-15",
+      "WIMBO_WA_KATIKATI": "Zaburi 126:1-2ab, 2cd-3, 4-5, 6",
+      "SHANGILIO": "Mathayo 5:10",
+      "INJILI": "Yohana 12:24-26",
+      "machaguo_mengine": [
+        {
+          "lebo": "Chaguo la Pili (Mashahidi Wengi)",
+          "SOMO_LA_KWANZA": "Hekima 3:1-9",
+          "WIMBO_WA_KATIKATI": "Zaburi 124:2-3, 4-5, 7b-8",
+          "SHANGILIO": "1 Petro 4:14",
+          "INJILI": "Mathayo 10:28-33"
+        }
+      ]
+    },
+    "wachungaji": {
+      "jina": "Misa ya Kawaida ya Wachungaji na Maaskofu",
+      "maelezo": "Hutumiwa kwa mapapa, maaskofu, mapadre wachungaji, na waanzilishi wa mashirika ya kitume.",
+      "SOMO_LA_KWANZA": "Ezekieli 34:11-16",
+      "WIMBO_WA_KATIKATI": "Zaburi 23:1-3a, 3b-4, 5, 6",
+      "SHANGILIO": "Yohana 10:14",
+      "INJILI": "Yohana 10:11-16",
+      "machaguo_mengine": [
+        {
+          "lebo": "Chaguo la Pili (Mapadre na Wamisionari)",
+          "SOMO_LA_KWANZA": "2 Timotheo 4:1-5",
+          "WIMBO_WA_KATIKATI": "Zaburi 96:1-2a, 2b-3, 7-8a, 10",
+          "SHANGILIO": "Marko 16:15",
+          "INJILI": "Mathayo 9:35-38"
+        }
+      ]
+    },
+    "walimu_wa_kanisa": {
+      "jina": "Misa ya Kawaida ya Walimu wa Kanisa",
+      "maelezo": "Hutumiwa kwa watakatifu waliotangazwa kuwa Walimu wa Kanisa (Doctores Ecclesiae).",
+      "SOMO_LA_KWANZA": "Siraki 39:6-11",
+      "WIMBO_WA_KATIKATI": "Zaburi 37:3-4, 5-6, 30-31",
+      "SHANGILIO": "Yohana 6:63c, 68c",
+      "INJILI": "Mathayo 5:13-19",
+      "machaguo_mengine": [
+        {
+          "lebo": "Chaguo la Pili (Hekima ya Neno)",
+          "SOMO_LA_KWANZA": "1 Wakorintho 2:6-10",
+          "WIMBO_WA_KATIKATI": "Zaburi 119:9, 10, 11, 12, 13, 14",
+          "SHANGILIO": "Mathayo 11:25",
+          "INJILI": "Mathayo 23:8-12"
+        }
+      ]
+    },
+    "mabikira": {
+      "jina": "Misa ya Kawaida ya Mabikira",
+      "maelezo": "Hutumiwa kwa kumbukumbu za watakatifu mabikira.",
+      "SOMO_LA_KWANZA": "1 Wakorintho 7:25-35",
+      "WIMBO_WA_KATIKATI": "Zaburi 45:11-12, 14-15, 16-17",
+      "SHANGILIO": "Mathayo 25:6",
+      "INJILI": "Mathayo 25:1-13"
+    },
+    "bikira_maria": {
+      "jina": "Misa ya Kawaida ya Bikira Maria",
+      "maelezo": "Hutumiwa kwa kumbukumbu za Bikira Maria zisizo na masomo yake maalum.",
+      "SOMO_LA_KWANZA": "Isaya 61:9-11",
+      "WIMBO_WA_KATIKATI": "1 Samweli 2:1, 4-5, 6-7, 8abcd",
+      "SHANGILIO": "Luka 1:28",
+      "INJILI": "Luka 1:39-47"
+    },
+    "watakatifu_wanaume_na_wanawake": {
+      "jina": "Misa ya Kawaida ya Watakatifu Wanaume na Wanawake",
+      "maelezo": "Hutumiwa kwa watawa, wafadhili wa maskini, wafanyakazi, na watakatifu wengine.",
+      "SOMO_LA_KWANZA": "Wakolosai 3:12-17",
+      "WIMBO_WA_KATIKATI": "Zaburi 112:1-2, 3-4, 5-6, 7-8, 9",
+      "SHANGILIO": "Mathayo 11:28",
+      "INJILI": "Mathayo 25:31-40",
+      "machaguo_mengine": [
+        {
+          "lebo": "Chaguo la Pili (Watawa)",
+          "SOMO_LA_KWANZA": "Wafilipi 3:8-14",
+          "WIMBO_WA_KATIKATI": "Zaburi 16:1-2a+5, 7-8, 11",
+          "SHANGILIO": "Mathayo 5:3",
+          "INJILI": "Mathayo 19:27-29"
+        }
+      ]
+    },
+    "mitume_na_wainjilisti": {
+      "jina": "Misa ya Kawaida ya Mitume na Wainjilisti",
+      "maelezo": "Hutumiwa kwa sikukuu za mitume na wainjilisti kama kumbukumbu ya pamoja ya utume wao.",
+      "SOMO_LA_KWANZA": "Waefeso 2:19-22",
+      "WIMBO_WA_KATIKATI": "Zaburi 19:2-3, 4-5",
+      "SHANGILIO": "Yohana 15:16",
+      "INJILI": "Luka 6:12-16"
+    },
+    "malaika": {
+      "jina": "Misa ya Kawaida ya Malaika",
+      "maelezo": "Hutumiwa kwa sikukuu za Malaika Wakuu na kumbukumbu ya Malaika Walinzi.",
+      "SOMO_LA_KWANZA": "Kutoka 23:20-23",
+      "WIMBO_WA_KATIKATI": "Zaburi 91:1-2, 3-4ab, 4c-6, 10-11",
+      "SHANGILIO": "Zaburi 103:21",
+      "INJILI": "Mathayo 18:1-5, 10"
+    }
+  },
+  "metadata_toleo": {
+    "toleo": "2.1.0",
+    "tarehe_ya_sasisho": "2026-12-25",
+    "maboresho": [
+      "Upatanisho kamili wa namba za mistari ya Zaburi 62 na Agano la Kale kati ya Leksionari ya Kikatoliki na tafsiri ya SUV (k.m. Zab 51, 34, 80, 85, Hosea 14, Malaki 3:19-24, Yoeli 3-4)",
+      "Kumbukumbu za lazima za ulimwengu za Bikira Maria Mama wa Kanisa (Jumatatu baada ya Pentekoste) na Moyo Safi wa Bikira Maria (Jumamosi baada ya Moyo Mtakatifu)",
+      "Kanuni rasmi za kuhamisha Sikukuu Kuu (Mtakatifu Yosefu Mar 19, Tangazo la Bwana Mar 25, Mkingiwa Dhambi ya Asili Des 8) zikigongana na Jumapili au Juma Kuu",
+      "Misa za Kawaida 8 za Watakatifu, watakatifu 100, mizunguko 2020–2050, na mistari kamili kwa nukuu zote (SUV + WEB)"
+    ]
+  }
 }
