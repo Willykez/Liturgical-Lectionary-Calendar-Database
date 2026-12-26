@@ -988,9 +988,10 @@ export function resolveLiturgicalDay(
       entryKey = domKey;
       if (isSameDay(date, anchors.christTheKing)) {
         color = 'nyeupe';
+        rankNgazi = 2;
         periodKey = 'wiki_34_dominika';
         title = 'Yesu Kristo Mfalme wa Ulimwengu';
-        subtitle = 'Jumapili ya 34 na ya Mwisho ya Muda wa Kawaida';
+        subtitle = 'Sikukuu Kuu · Jumapili ya 34 na ya Mwisho ya Muda wa Kawaida';
       } else {
         title = `Jumapili ${ordinalSwahili(weekNum)} ya Muda wa Kawaida`;
         subtitle = `Mwaka ${sundayCycle} wa Dominika`;
@@ -1250,6 +1251,247 @@ export function resolveYearForSaint(tarehe: string, baseYear: number): Date | nu
   const parsed = parseSwahiliMonthDay(tarehe);
   if (!parsed) return null;
   return makeDate(baseYear, parsed.monthIndex0, parsed.day);
+}
+
+export type SolemnityCategory = 'Bwana' | 'Bikira Maria' | 'Watakatifu';
+
+export interface SolemnityItem {
+  key: string;
+  title: string;
+  date: Date;
+  swahiliDate: string;
+  color: LiturgicalColorKey;
+  rankNgazi: number;
+  category: SolemnityCategory;
+  isMovable: boolean;
+  isFixedDate: boolean;
+  note: string;
+  gospelRef?: string;
+}
+
+export function getYearSolemnities(
+  year: number,
+  config: LiturgicalConfig = { keepThursdaySolemnities: false, fixedEpiphanyJan6: false }
+): SolemnityItem[] {
+  const anchors = computeAnchors(year, config);
+  const transferMap = new Map(anchors.transferredFeasts.map((tf) => [tf.key, tf]));
+
+  const fixedDateFor = (key: string, month0: number, day: number) => {
+    const tf = transferMap.get(key);
+    return tf ? { date: tf.actualDate, reason: tf.reason } : { date: makeDate(year, month0, day), reason: '' };
+  };
+
+  const joseph = fixedDateFor('yosefu_bwana_arusi_wa_bikira_maria', 2, 19);
+  const annunciation = fixedDateFor('tangazo_la_bwana', 2, 25);
+  const immConception = fixedDateFor('mimba_takatifu_ya_bikira_maria', 11, 8);
+
+  const defs: Omit<SolemnityItem, 'swahiliDate' | 'gospelRef'>[] = [
+    {
+      key: 'maria_mama_wa_mungu',
+      title: 'Bikira Maria Mama wa Mungu',
+      date: makeDate(year, 0, 1),
+      color: 'nyeupe',
+      rankNgazi: 1,
+      category: 'Bikira Maria',
+      isMovable: false,
+      isFixedDate: true,
+      note: 'Oktava ya Noeli · Sikukuu ya Tarehe ya Kudumu',
+    },
+    {
+      key: 'epifania',
+      title: 'Epifania — Tokeo la Bwana',
+      date: anchors.epiphany,
+      color: 'nyeupe',
+      rankNgazi: 1,
+      category: 'Bwana',
+      isMovable: !config.fixedEpiphanyJan6,
+      isFixedDate: config.fixedEpiphanyJan6,
+      note: config.fixedEpiphanyJan6 ? 'Januari 6 (tarehe ya kudumu)' : 'Jumapili kati ya Januari 2–8',
+    },
+    {
+      key: 'yosefu_bwana_arusi_wa_bikira_maria',
+      title: FIXED_FEAST_TITLES.yosefu_bwana_arusi_wa_bikira_maria.title,
+      date: joseph.date,
+      color: 'nyeupe',
+      rankNgazi: 4,
+      category: 'Watakatifu',
+      isMovable: false,
+      isFixedDate: true,
+      note: joseph.reason || 'Machi 19 (Sikukuu Kuu ya Tarehe ya Kudumu)',
+    },
+    {
+      key: 'tangazo_la_bwana',
+      title: FIXED_FEAST_TITLES.tangazo_la_bwana.title,
+      date: annunciation.date,
+      color: 'nyeupe',
+      rankNgazi: 2,
+      category: 'Bwana',
+      isMovable: false,
+      isFixedDate: true,
+      note: annunciation.reason || 'Machi 25 (Sikukuu Kuu ya Bwana)',
+    },
+    {
+      key: 'dominika_ya_ufufuo',
+      title: 'Jumapili ya Pasaka — Ufufuo wa Bwana',
+      date: anchors.easterSunday,
+      color: 'nyeupe',
+      rankNgazi: 1,
+      category: 'Bwana',
+      isMovable: true,
+      isFixedDate: false,
+      note: 'Sikukuu ya Sikukuu Zote (Computus)',
+    },
+    {
+      key: 'kupaa_kwa_bwana',
+      title: 'Kupaa kwa Bwana Mbinguni',
+      date: anchors.ascension,
+      color: 'nyeupe',
+      rankNgazi: 1,
+      category: 'Bwana',
+      isMovable: true,
+      isFixedDate: false,
+      note: config.keepThursdaySolemnities
+        ? 'Alhamisi (Siku 40 baada ya Pasaka)'
+        : 'Imehamishiwa Jumapili ya 7 ya Pasaka',
+    },
+    {
+      key: 'pentekoste',
+      title: 'Sikukuu ya Pentekoste',
+      date: anchors.pentecost,
+      color: 'nyekundu',
+      rankNgazi: 1,
+      category: 'Bwana',
+      isMovable: true,
+      isFixedDate: false,
+      note: 'Siku 50 baada ya Pasaka · Kushuka kwa Roho Mtakatifu',
+    },
+    {
+      key: 'utatu_mtakatifu',
+      title: 'Sikukuu Kuu ya Utatu Mtakatifu',
+      date: anchors.trinitySunday,
+      color: 'nyeupe',
+      rankNgazi: 2,
+      category: 'Bwana',
+      isMovable: true,
+      isFixedDate: false,
+      note: 'Jumapili baada ya Pentekoste',
+    },
+    {
+      key: 'fungu_takatifu_la_mwili_na_damu_ya_kristo',
+      title: 'Mwili na Damu ya Kristo (Corpus Christi)',
+      date: anchors.corpusChristi,
+      color: 'nyeupe',
+      rankNgazi: 2,
+      category: 'Bwana',
+      isMovable: true,
+      isFixedDate: false,
+      note: config.keepThursdaySolemnities
+        ? 'Alhamisi baada ya Utatu Mtakatifu'
+        : 'Imehamishiwa Jumapili baada ya Utatu Mtakatifu',
+    },
+    {
+      key: 'moyo_mtakatifu_wa_yesu',
+      title: 'Moyo Mtakatifu wa Yesu',
+      date: anchors.sacredHeart,
+      color: 'nyeupe',
+      rankNgazi: 2,
+      category: 'Bwana',
+      isMovable: true,
+      isFixedDate: false,
+      note: 'Ijumaa baada ya Jumapili ya 2 baada ya Pentekoste',
+    },
+    {
+      key: 'kuzaliwa_yohana_mbatizaji',
+      title: FIXED_FEAST_TITLES.kuzaliwa_yohana_mbatizaji.title,
+      date: makeDate(year, 5, 24),
+      color: 'nyeupe',
+      rankNgazi: 4,
+      category: 'Watakatifu',
+      isMovable: false,
+      isFixedDate: true,
+      note: 'Juni 24 (Sikukuu Kuu ya Tarehe ya Kudumu)',
+    },
+    {
+      key: 'petro_na_paulo_mitume',
+      title: FIXED_FEAST_TITLES.petro_na_paulo_mitume.title,
+      date: makeDate(year, 5, 29),
+      color: 'nyekundu',
+      rankNgazi: 4,
+      category: 'Watakatifu',
+      isMovable: false,
+      isFixedDate: true,
+      note: 'Juni 29 (Sikukuu Kuu ya Tarehe ya Kudumu)',
+    },
+    {
+      key: 'kupalizwa_bikira_maria_mbinguni',
+      title: FIXED_FEAST_TITLES.kupalizwa_bikira_maria_mbinguni.title,
+      date: makeDate(year, 7, 15),
+      color: 'nyeupe',
+      rankNgazi: 4,
+      category: 'Bikira Maria',
+      isMovable: false,
+      isFixedDate: true,
+      note: 'Agosti 15 (Vigilia na Misa ya Siku)',
+    },
+    {
+      key: 'watakatifu_wote',
+      title: FIXED_FEAST_TITLES.watakatifu_wote.title,
+      date: makeDate(year, 10, 1),
+      color: 'nyeupe',
+      rankNgazi: 4,
+      category: 'Watakatifu',
+      isMovable: false,
+      isFixedDate: true,
+      note: 'Novemba 1 (Sikukuu Kuu ya Watakatifu Wote)',
+    },
+    {
+      key: 'kristo_mfalme',
+      title: 'Yesu Kristo Mfalme wa Ulimwengu',
+      date: anchors.christTheKing,
+      color: 'nyeupe',
+      rankNgazi: 2,
+      category: 'Bwana',
+      isMovable: true,
+      isFixedDate: false,
+      note: 'Jumapili ya 34 na ya Mwisho ya Muda wa Kawaida',
+    },
+    {
+      key: 'mimba_takatifu_ya_bikira_maria',
+      title: FIXED_FEAST_TITLES.mimba_takatifu_ya_bikira_maria.title,
+      date: immConception.date,
+      color: 'nyeupe',
+      rankNgazi: 4,
+      category: 'Bikira Maria',
+      isMovable: false,
+      isFixedDate: true,
+      note: immConception.reason || 'Desemba 8 (Sikukuu Kuu ya Tarehe ya Kudumu)',
+    },
+    {
+      key: 'noeli',
+      title: 'Sherehe ya Noeli — Kuzaliwa kwa Bwana',
+      date: makeDate(year, 11, 25),
+      color: 'nyeupe',
+      rankNgazi: 1,
+      category: 'Bwana',
+      isMovable: false,
+      isFixedDate: true,
+      note: 'Desemba 25 (Misa Nne: Vigilia, Usiku, Alfajiri, Mchana)',
+    },
+  ];
+
+  return defs
+    .map((item) => {
+      const resolved = resolveLiturgicalDay(item.date, config);
+      const gospelRef =
+        resolved.reading?.INJILI ||
+        resolved.reading?.[`INJILI_mwaka_${resolved.sundayCycle}` as keyof ReadingLeaf] as string | undefined;
+      return {
+        ...item,
+        swahiliDate: toSwahiliMonthDay(item.date),
+        gospelRef,
+      };
+    })
+    .sort((a, b) => a.date.getTime() - b.date.getTime());
 }
 
 // Searchable flat index of every reading leaf in the dataset for the Explorer

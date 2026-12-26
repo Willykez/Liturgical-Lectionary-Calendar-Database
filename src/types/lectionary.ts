@@ -21,8 +21,10 @@ export interface ReadingLeaf {
   siku?: string;
   tarehe?: string;
   maelezo?: string;
+  WIMBO_WA_MWANZO?: string;
   SOMO_LA_KWANZA: string;
   WIMBO_WA_KATIKATI: string;
+  KIITIKIO_WIMBO?: string;
   SOMO_LA_PILI?: string | null;
   SHANGILIO?: string;
   INJILI?: string;

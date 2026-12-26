@@ -61,7 +61,7 @@ export function App() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#FAF8F4] text-[#1C1917]">
+    <div className="min-h-screen flex flex-col bg-canvas text-ink">
       <TopBar
         activeTab={activeTab}
         onSelectTab={(tab) => {
@@ -101,6 +101,7 @@ export function App() {
         {activeTab === 'watakatifu' && (
           <SaintsView
             activeYear={selectedDate.getFullYear()}
+            config={config}
             onSelectDate={handleSelectDateAndView}
           />
         )}
@@ -110,8 +111,8 @@ export function App() {
         {activeTab === 'rejea' && <ReferenceView />}
       </main>
 
-      <footer className="mt-16 border-t border-[#E5E0D6] bg-[#F6F3ED]">
-        <div className="max-w-[1280px] mx-auto px-5 sm:px-8 py-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs text-[#6B645B]">
+      <footer className="mt-16 border-t border-hairline bg-surface-subtle">
+        <div className="max-w-[1280px] mx-auto px-5 sm:px-8 py-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs text-ink-muted">
           <div>
             Kalenda ya Liturujia · Hazina ya masomo ya Biblia Takatifu kwa Kiswahili
           </div>
@@ -122,7 +123,7 @@ export function App() {
                 setActiveTab('rejea');
                 window.scrollTo({ top: 0, behavior: 'smooth' });
               }}
-              className="hover:text-[#1C1917] transition-colors cursor-pointer"
+              className="hover:text-ink transition-colors whitespace-nowrap"
             >
               Rejea &amp; Uhakiki wa Data
             </button>
