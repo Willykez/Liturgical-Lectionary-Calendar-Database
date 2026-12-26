@@ -1,4 +1,5 @@
-import { getAllIndexedReadings, lectionary } from './liturgy';
+import { getAllIndexedReadings, getYearSolemnities, lectionary } from './liturgy';
+import type { VerseBank } from './verses';
 
 function sqlVal(v: string | number | null | undefined): string {
   if (v === null || v === undefined) return 'NULL';
@@ -14,10 +15,14 @@ function csvVal(v: string | number | null | undefined): string {
   return s;
 }
 
-export function generateSqliteDump(): string {
+function buildCoreSqliteStatements(): string[] {
+  const version = lectionary.metadata_toleo?.toleo || '2.2.0';
+  const updated = lectionary.metadata_toleo?.tarehe_ya_sasisho || '2026-12-26';
+  const refYear = new Date().getFullYear();
+
   const lines: string[] = [
-    '-- Lectionary Swahili Database Export (v2.0.0)',
-    '-- Generated: 2026-12-25',
+    `-- Lectionary Swahili Database Export (v${version})`,
+    `-- Updated: ${updated}`,
     'PRAGMA foreign_keys=OFF;',
     'BEGIN TRANSACTION;',
     '',
@@ -27,6 +32,7 @@ export function generateSqliteDump(): string {
     '  season TEXT NOT NULL,',
     '  period_key TEXT NOT NULL,',
     '  entry_key TEXT,',
+    '  wimbo_wa_mwanzo TEXT,',
     '  somo_la_kwanza TEXT,',
     '  wimbo_la_katikati TEXT,',
     '  somo_la_pili TEXT,',
@@ -35,6 +41,19 @@ export function generateSqliteDump(): string {
     '  mwaka_liturujia TEXT',
     ');',
     'CREATE INDEX idx_readings_season_period ON readings(season, period_key);',
+    '',
+    'DROP TABLE IF EXISTS sikukuu_kuu;',
+    'CREATE TABLE sikukuu_kuu (',
+    '  solemnity_key TEXT PRIMARY KEY,',
+    '  jina TEXT NOT NULL,',
+    '  kundi TEXT NOT NULL,',
+    '  tarehe_mfano TEXT NOT NULL,',
+    '  rangi TEXT NOT NULL,',
+    '  ngazi INTEGER NOT NULL,',
+    '  inayobadilika INTEGER NOT NULL,',
+    '  injili_ref TEXT,',
+    '  maelezo TEXT',
+    ');',
     '',
     'DROP TABLE IF EXISTS watakatifu;',
     'CREATE TABLE watakatifu (',
@@ -83,7 +102,15 @@ export function generateSqliteDump(): string {
       (r.INJILI_mwaka_A ? `A: ${r.INJILI_mwaka_A} | B: ${r.INJILI_mwaka_B} | C: ${r.INJILI_mwaka_C}` : '');
     const acclamation = r.SHANGILIO || r.SHANGILIO_mwaka_A || null;
     lines.push(
-      `INSERT INTO readings (season, period_key, entry_key, somo_la_kwanza, wimbo_la_katikati, somo_la_pili, shangilio, injili, mwaka_liturujia) VALUES (${sqlVal(item.season)}, ${sqlVal(item.periodKey)}, ${sqlVal(item.entryLabel)}, ${sqlVal(r.SOMO_LA_KWANZA)}, ${sqlVal(r.WIMBO_WA_KATIKATI)}, ${sqlVal(r.SOMO_LA_PILI ?? null)}, ${sqlVal(acclamation)}, ${sqlVal(gospel)}, ${sqlVal(item.cycle ?? null)});`
+      `INSERT INTO readings (season, period_key, entry_key, wimbo_wa_mwanzo, somo_la_kwanza, wimbo_la_katikati, somo_la_pili, shangilio, injili, mwaka_liturujia) VALUES (${sqlVal(item.season)}, ${sqlVal(item.periodKey)}, ${sqlVal(item.entryLabel)}, ${sqlVal(r.WIMBO_WA_MWANZO ?? null)}, ${sqlVal(r.SOMO_LA_KWANZA)}, ${sqlVal(r.WIMBO_WA_KATIKATI)}, ${sqlVal(r.SOMO_LA_PILI ?? null)}, ${sqlVal(acclamation)}, ${sqlVal(gospel)}, ${sqlVal(item.cycle ?? null)});`
+    );
+  }
+
+  lines.push('');
+  // sikukuu_kuu (17 Roman Rite Solemnities with example year dates)
+  for (const s of getYearSolemnities(refYear)) {
+    lines.push(
+      `INSERT INTO sikukuu_kuu (solemnity_key, jina, kundi, tarehe_mfano, rangi, ngazi, inayobadilika, injili_ref, maelezo) VALUES (${sqlVal(s.key)}, ${sqlVal(s.title)}, ${sqlVal(s.category)}, ${sqlVal(`${s.swahiliDate} ${refYear}`)}, ${sqlVal(s.color)}, ${s.rankNgazi}, ${s.isMovable ? 1 : 0}, ${sqlVal(s.gospelRef ?? null)}, ${sqlVal(s.note)});`
     );
   }
 
@@ -133,6 +160,38 @@ export function generateSqliteDump(): string {
     );
   }
 
+  return lines;
+}
+
+export function generateSqliteDump(): string {
+  const lines = buildCoreSqliteStatements();
+  lines.push('', 'COMMIT;', '');
+  return lines.join('\n');
+}
+
+export function generateSqliteWithVersesDump(verseBank: VerseBank): string {
+  const lines = buildCoreSqliteStatements();
+  lines.push(
+    '',
+    'DROP TABLE IF EXISTS mistari_biblia;',
+    'CREATE TABLE mistari_biblia (',
+    '  nukuu_ref TEXT PRIMARY KEY,',
+    '  chanzo TEXT NOT NULL,',
+    '  maelezo TEXT,',
+    '  mistari_json TEXT NOT NULL,',
+    '  maandishi TEXT NOT NULL',
+    ');',
+    'CREATE INDEX idx_mistari_chanzo ON mistari_biblia(chanzo);',
+    ''
+  );
+
+  for (const [ref, entry] of Object.entries(verseBank)) {
+    const plainText = (entry.v || []).map((v) => v.t).join(' ');
+    lines.push(
+      `INSERT INTO mistari_biblia (nukuu_ref, chanzo, maelezo, mistari_json, maandishi) VALUES (${sqlVal(ref)}, ${sqlVal(entry.s)}, ${sqlVal(entry.note ?? entry.d ?? null)}, ${sqlVal(JSON.stringify(entry.v || []))}, ${sqlVal(plainText)});`
+    );
+  }
+
   lines.push('', 'COMMIT;', '');
   return lines.join('\n');
 }
@@ -143,6 +202,7 @@ export function generateReadingsCsv(): string {
     'period_key',
     'entry_label',
     'cycle',
+    'wimbo_wa_mwanzo',
     'somo_la_kwanza',
     'wimbo_la_katikati',
     'somo_la_pili',
@@ -162,12 +222,27 @@ export function generateReadingsCsv(): string {
         item.periodKey,
         item.entryLabel,
         item.cycle ?? '',
+        r.WIMBO_WA_MWANZO ?? '',
         r.SOMO_LA_KWANZA,
         r.WIMBO_WA_KATIKATI,
         r.SOMO_LA_PILI ?? '',
         r.SHANGILIO || r.SHANGILIO_mwaka_A || '',
         gospel,
       ]
+        .map(csvVal)
+        .join(',')
+    );
+  }
+  return rows.join('\n');
+}
+
+export function generateVersesCsv(verseBank: VerseBank): string {
+  const headers = ['nukuu_ref', 'chanzo', 'idadi_ya_mistari', 'maandishi', 'maelezo'];
+  const rows = [headers.join(',')];
+  for (const [ref, entry] of Object.entries(verseBank)) {
+    const plainText = (entry.v || []).map((v) => `${v.v} ${v.t}`).join(' ');
+    rows.push(
+      [ref, entry.s, (entry.v || []).length, plainText, entry.note ?? entry.d ?? '']
         .map(csvVal)
         .join(',')
     );

@@ -1,4 +1,5 @@
 import rawData from '../data/lectionary_swahili.json';
+import { formatShortCitation } from './verses';
 import type {
   EasterVigilData,
   LectionaryDataset,
@@ -544,8 +545,10 @@ function resolveYearSplitLeaf(node: any, cycle: SundayCycle): ReadingLeaf {
   const hasSplit = Boolean(node.INJILI_mwaka_A || node.SHANGILIO_mwaka_A);
   if (!hasSplit) return node as ReadingLeaf;
   return {
+    WIMBO_WA_MWANZO: node.WIMBO_WA_MWANZO,
     SOMO_LA_KWANZA: node.SOMO_LA_KWANZA,
     WIMBO_WA_KATIKATI: node.WIMBO_WA_KATIKATI,
+    KIITIKIO_WIMBO: node.KIITIKIO_WIMBO,
     SOMO_LA_PILI: node.SOMO_LA_PILI,
     SHANGILIO: node[`SHANGILIO_mwaka_${cycle}`] || node.SHANGILIO,
     INJILI: node[`INJILI_mwaka_${cycle}`] || node.INJILI,
@@ -1532,11 +1535,8 @@ export function getAllIndexedReadings(): IndexedReading[] {
     leaf: ReadingLeaf,
     cycle?: string
   ) => {
-    const searchText = [
-      SEASON_LABELS[season],
-      periodKey,
-      entryLabel,
-      cycle || '',
+    const refs = [
+      leaf.WIMBO_WA_MWANZO || '',
       leaf.SOMO_LA_KWANZA,
       leaf.WIMBO_WA_KATIKATI,
       leaf.SOMO_LA_PILI || '',
@@ -1547,6 +1547,16 @@ export function getAllIndexedReadings(): IndexedReading[] {
       leaf.INJILI_mwaka_C || '',
       leaf.INJILI_MSAFARA || '',
       leaf.INJILI_MISA_YA_MATESO || '',
+    ].filter(Boolean);
+    const shortRefs = refs.map((ref) => formatShortCitation(ref));
+
+    const searchText = [
+      SEASON_LABELS[season],
+      periodKey,
+      entryLabel,
+      cycle || '',
+      ...refs,
+      ...shortRefs,
       leaf.tarehe || '',
     ]
       .join(' ')

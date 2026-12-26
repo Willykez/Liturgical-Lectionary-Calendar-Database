@@ -1,7 +1,7 @@
 import React, { useMemo, useState } from 'react';
 import { ChevronDown, ChevronUp } from 'lucide-react';
 import { getAllIndexedReadings, SEASON_LABELS } from '../lib/liturgy';
-import { getVerseEntry, useVerseBank } from '../lib/verses';
+import { formatShortCitation, getVerseEntry, useVerseBank } from '../lib/verses';
 import type { SeasonKey } from '../types/lectionary';
 import { VerseTextDisplay } from './ReadingBlock';
 import {
@@ -37,15 +37,57 @@ export const ExplorerView: React.FC = () => {
   const { bank: verseBank, loading: versesLoading } = useVerseBank();
   const allItems = useMemo(() => getAllIndexedReadings(), []);
 
-  const filtered = useMemo(() => {
+  // Precompute a compact lowercase plain-text lookup per reference for fast full-text verse search
+  const verseTextByRef = useMemo(() => {
+    const map = new Map<string, string>();
+    if (!verseBank) return map;
+    for (const [ref, entry] of Object.entries(verseBank)) {
+      if (entry.v && entry.v.length > 0) {
+        map.set(ref, entry.v.map((v) => v.t).join(' ').toLowerCase());
+      }
+    }
+    return map;
+  }, [verseBank]);
+
+  const { filtered, verseMatchIds } = useMemo(() => {
     const q = query.trim().toLowerCase();
-    return allItems.filter((item) => {
+    const verseHits = new Set<string>();
+
+    const out = allItems.filter((item) => {
       if (season !== 'all' && item.season !== season) return false;
       if (cycleFilter !== 'all' && item.cycle !== cycleFilter) return false;
-      if (q && !item.searchText.includes(q)) return false;
-      return true;
+      if (!q) return true;
+      if (item.searchText.includes(q)) return true;
+
+      if (q.length >= 3 && verseTextByRef.size > 0) {
+        const r = item.reading;
+        const refs = [
+          r.WIMBO_WA_MWANZO,
+          r.SOMO_LA_KWANZA,
+          r.WIMBO_WA_KATIKATI,
+          r.SOMO_LA_PILI,
+          r.SHANGILIO,
+          r.INJILI,
+          r.INJILI_mwaka_A,
+          r.INJILI_mwaka_B,
+          r.INJILI_mwaka_C,
+          r.INJILI_MSAFARA,
+          r.INJILI_MISA_YA_MATESO,
+        ];
+        for (const ref of refs) {
+          if (!ref) continue;
+          const text = verseTextByRef.get(ref.trim());
+          if (text && text.includes(q)) {
+            verseHits.add(item.id);
+            return true;
+          }
+        }
+      }
+      return false;
     });
-  }, [allItems, season, cycleFilter, query]);
+
+    return { filtered: out, verseMatchIds: verseHits };
+  }, [allItems, season, cycleFilter, query, verseTextByRef]);
 
   const visible = filtered.slice(0, limit);
 
@@ -54,7 +96,7 @@ export const ExplorerView: React.FC = () => {
       <PageHeader
         kicker={`Rekodi ${allItems.length} za masomo · Bofya “Soma mistari” kufungua maandiko`}
         title="Maktaba ya Leksionari"
-        description="Tafuta nukuu yoyote ya Biblia (k.m. “Yohana 3:16”, “Isaya 53”, “Zaburi 23”) au vinjari masomo yote na mistari yake kamili (SUV + WEB)."
+        description="Tafuta kwa nukuu (k.m. “2Sam 7”, “Yn 3:16”, “Zab 23”) au kwa neno ndani ya mistari ya Biblia (k.m. “fadhili”, “upendo”, “mwokozi”)."
       />
 
       <SegmentedControl
@@ -76,7 +118,7 @@ export const ExplorerView: React.FC = () => {
             setQuery(e.target.value);
             setLimit(40);
           }}
-          placeholder="Tafuta kitabu, sura, au tukio (mf. Marko 1, Zaburi 91)..."
+          placeholder="Tafuta nukuu (Yn 3:16, 2Sam 7) au neno la mstari (fadhili, amani)..."
         />
 
         <SelectField
@@ -98,6 +140,11 @@ export const ExplorerView: React.FC = () => {
 
       <div className="mt-5 text-xs text-ink-muted tabular-nums">
         Inaonyesha matokeo {visible.length} kati ya {filtered.length}
+        {verseMatchIds.size > 0 && (
+          <span className="ml-2 text-ink-subtle">
+            · {verseMatchIds.size} yamepatikana ndani ya maandiko
+          </span>
+        )}
       </div>
 
       {visible.length === 0 ? (
@@ -107,12 +154,13 @@ export const ExplorerView: React.FC = () => {
           {visible.map((item) => {
             const r = item.reading;
             const isExpanded = expandedId === item.id;
+            const isVerseHit = verseMatchIds.has(item.id);
             const primaryGospel = r.INJILI || r.INJILI_MISA_YA_MATESO || r.INJILI_mwaka_A || '';
             const gospelText =
               r.INJILI ||
               r.INJILI_MISA_YA_MATESO ||
               (r.INJILI_mwaka_A
-                ? `A: ${r.INJILI_mwaka_A} / B: ${r.INJILI_mwaka_B} / C: ${r.INJILI_mwaka_C}`
+                ? `A: ${formatShortCitation(r.INJILI_mwaka_A)} / B: ${formatShortCitation(r.INJILI_mwaka_B || '')} / C: ${formatShortCitation(r.INJILI_mwaka_C || '')}`
                 : '');
 
             return (
@@ -126,6 +174,14 @@ export const ExplorerView: React.FC = () => {
                       <>
                         <span aria-hidden="true">·</span>
                         <span className="font-mono">Mwaka/Mzunguko {item.cycle}</span>
+                      </>
+                    )}
+                    {isVerseHit && (
+                      <>
+                        <span aria-hidden="true">·</span>
+                        <span className="text-accent-forest font-medium">
+                          Ndani ya maandiko
+                        </span>
                       </>
                     )}
                   </div>
@@ -146,6 +202,17 @@ export const ExplorerView: React.FC = () => {
                     )}
                   </button>
                 </div>
+
+                {r.WIMBO_WA_MWANZO && (
+                  <div className="mt-2.5 text-xs text-ink-tertiary">
+                    <span className="uppercase tracking-wider text-[10px] text-ink-subtle mr-2">
+                      Wimbo wa Mwanzo
+                    </span>
+                    <span className="font-serif text-[14px] text-ink-secondary">
+                      {r.WIMBO_WA_MWANZO}
+                    </span>
+                  </div>
+                )}
 
                 <div className="mt-3 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 text-sm">
                   <div>
@@ -176,9 +243,21 @@ export const ExplorerView: React.FC = () => {
 
                 {isExpanded && (
                   <div className="mt-5 pt-4 border-t border-hairline-soft space-y-5">
+                    {r.WIMBO_WA_MWANZO && (
+                      <div>
+                        <SectionLabel className="text-[10px]">
+                          Wimbo wa Mwanzo — {formatShortCitation(r.WIMBO_WA_MWANZO)}
+                        </SectionLabel>
+                        <VerseTextDisplay
+                          entry={getVerseEntry(verseBank, r.WIMBO_WA_MWANZO)}
+                          loading={versesLoading}
+                          compact
+                        />
+                      </div>
+                    )}
                     <div>
                       <SectionLabel className="text-[10px]">
-                        Somo la Kwanza — {r.SOMO_LA_KWANZA}
+                        Somo la Kwanza — {formatShortCitation(r.SOMO_LA_KWANZA)}
                       </SectionLabel>
                       <VerseTextDisplay
                         entry={getVerseEntry(verseBank, r.SOMO_LA_KWANZA)}
@@ -188,7 +267,7 @@ export const ExplorerView: React.FC = () => {
                     </div>
                     <div>
                       <SectionLabel className="text-[10px]">
-                        Wimbo wa Katikati — {r.WIMBO_WA_KATIKATI}
+                        Wimbo wa Katikati — {formatShortCitation(r.WIMBO_WA_KATIKATI)}
                       </SectionLabel>
                       <VerseTextDisplay
                         entry={getVerseEntry(verseBank, r.WIMBO_WA_KATIKATI)}
@@ -199,7 +278,7 @@ export const ExplorerView: React.FC = () => {
                     {r.SOMO_LA_PILI && (
                       <div>
                         <SectionLabel className="text-[10px]">
-                          Somo la Pili — {r.SOMO_LA_PILI}
+                          Somo la Pili — {formatShortCitation(r.SOMO_LA_PILI)}
                         </SectionLabel>
                         <VerseTextDisplay
                           entry={getVerseEntry(verseBank, r.SOMO_LA_PILI)}
@@ -211,7 +290,7 @@ export const ExplorerView: React.FC = () => {
                     {r.INJILI_MSAFARA && (
                       <div>
                         <SectionLabel className="text-[10px]">
-                          Injili ya Msafara — {r.INJILI_MSAFARA}
+                          Injili ya Msafara — {formatShortCitation(r.INJILI_MSAFARA)}
                         </SectionLabel>
                         <VerseTextDisplay
                           entry={getVerseEntry(verseBank, r.INJILI_MSAFARA)}
@@ -223,7 +302,7 @@ export const ExplorerView: React.FC = () => {
                     {primaryGospel && (
                       <div>
                         <SectionLabel className="text-[10px]">
-                          Injili — {primaryGospel}
+                          Injili — {formatShortCitation(primaryGospel)}
                         </SectionLabel>
                         <VerseTextDisplay
                           entry={getVerseEntry(verseBank, primaryGospel)}
